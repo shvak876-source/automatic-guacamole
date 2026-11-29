@@ -455,12 +455,10 @@ body.lock { overflow: hidden; }
 .chip:disabled { opacity: .55; }
 .chip .ic { font-size: 14px; vertical-align: -2px; }
 
-/* ---------- Liquid Glass ----------
-   Floating controls (tab bar, rest timer, day buttons) are crystal-clear glass: almost no fill and a light blur, so the
-   background stays sharp through them; their shape comes from bright specular rims. In Chromium an SVG displacement map
-   also bends the background along their rounded edges (set up in the script); other browsers get the same glass without
-   the bend. Content (cards, sheets, fields) is tinted glass with the same rims, so text and numbers stay readable.
-   The background itself is plain and calm. */
+/* ---------- Liquid Glass: the bottom tab bar only ----------
+   Crystal-clear glass: almost no fill and a light blur, so what scrolls under the bar stays sharp; its shape comes from
+   bright specular rims. In Chromium an SVG displacement map also bends what is behind it along the rounded edges (set up
+   in the script); other browsers get the same glass without the bend. */
 :root {
   --lg-fill: rgba(255, 255, 255, 0.02);
   --lg-filter: blur(4px) saturate(160%) brightness(1.08);
@@ -468,34 +466,12 @@ body.lock { overflow: hidden; }
   --lg-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.85), inset 0 -1px 1px rgba(255, 255, 255, 0.25), 0 12px 32px rgba(0, 0, 0, 0.2);
   --lg-text: 0 1px 4px rgba(0, 0, 0, 0.35);
   --lg-ink: #fff;
-  --pane: rgba(28, 31, 38, 0.6);          /* tinted glass behind content */
-  --pane-rim: rgba(255, 255, 255, 0.13);
-  --pane-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.16), 0 10px 30px rgba(0, 0, 0, 0.25);
-  --pane-filter: blur(22px) saturate(170%);
-  --field: rgba(0, 0, 0, 0.3);
-  --field-rim: rgba(255, 255, 255, 0.1);
-  --soft: rgba(255, 255, 255, 0.07);       /* small controls on a pane */
-  --soft-rim: rgba(255, 255, 255, 0.16);
-  --bg-base: #0b0c0f;
 }
 :root[data-mode="light"] {
   --lg-rim: rgba(255, 255, 255, 0.7);
   --lg-text: 0 1px 3px rgba(255, 255, 255, 0.7);
   --lg-ink: #14161b;
-  --pane: rgba(255, 255, 255, 0.78);
-  --pane-rim: rgba(255, 255, 255, 0.75);
-  --pane-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.95), 0 10px 30px rgba(30, 30, 60, 0.12);
-  --field: rgba(255, 255, 255, 0.6);
-  --field-rim: rgba(20, 22, 30, 0.1);
-  --soft: rgba(255, 255, 255, 0.45);
-  --soft-rim: rgba(20, 22, 30, 0.1);
-  --bg-base: #f3f4f6;
 }
-/* A plain background */
-body { background: var(--bg-base); }
-body::before { background: color-mix(in srgb, var(--bg-base) 80%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
-
-/* Crystal-clear glass */
 .lg {
   background: var(--lg-fill);
   -webkit-backdrop-filter: var(--lg-filter); backdrop-filter: var(--lg-filter);
@@ -510,84 +486,21 @@ body::before { background: color-mix(in srgb, var(--bg-base) 80%, transparent); 
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: linear-gradient(to bottom, rgba(255, 255, 255, 0.16), transparent 30%, transparent 72%, rgba(255, 255, 255, 0.07));
 }
-
-/* Floating tab bar */
+@media (prefers-reduced-transparency: reduce) { .lg { background: var(--surface); } }
+/* Floating, with rounded but squarer corners */
 .tabbar {
   left: 50%; right: auto; transform: translateX(-50%); width: min(560px, calc(100% - 24px));
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); padding: 6px; border-radius: 32px; z-index: 7;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); padding: 6px; border-radius: 22px; z-index: 7;
 }
-.tab { height: 56px; border-radius: 26px; color: var(--lg-ink); text-shadow: var(--lg-text); opacity: .88; }
+.tab { height: 56px; border-radius: 16px; color: var(--lg-ink); text-shadow: var(--lg-text); opacity: .88; }
 .tab[aria-selected="true"] {
   opacity: 1; color: var(--lg-ink);
   background: rgba(255, 255, 255, 0.14);
   box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.7), inset 0 -1px 1px rgba(255, 255, 255, 0.18);
 }
 .tab[aria-selected="true"] .ic { color: var(--accent); }
-.tab.next::after { box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.25); }
-
-/* Rest timer: a glass pill above the tab bar; the clock turns green when the rest is over */
-.rest { border-radius: 28px; padding: 10px 12px 10px 18px; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 8px); }
-.rest .clock, .rest .lbl { color: var(--lg-ink); }
-.rest .clock { font-size: 30px; }
-.rest button {
-  position: relative; background: rgba(255, 255, 255, 0.1); color: var(--lg-ink); border: 1px solid rgba(255, 255, 255, 0.4);
-  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.7); border-radius: 18px; padding: 8px 14px; text-shadow: var(--lg-text);
-}
-:root[data-mode="light"] .rest button { background: rgba(255, 255, 255, 0.5); border-color: rgba(20, 22, 30, 0.14); }
-.rest.over { background: rgba(34, 197, 94, 0.16); border-color: rgba(134, 239, 172, 0.75); color: var(--lg-ink); }
-.rest.over .clock { color: #4ade80; }
-:root[data-mode="light"] .rest.over .clock { color: #15803d; }
-
-/* Toast: tinted, so it reads over anything */
-.toast {
-  background: var(--pane); color: var(--ink); border: 1px solid var(--pane-rim); box-shadow: var(--pane-shadow);
-  -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%);
-}
-
-/* Header: a tinted strip that keeps the title readable while content scrolls under it */
-header.top {
-  margin-inline: -16px; padding-inline: 16px;
-  background: color-mix(in srgb, var(--bg-base) 55%, transparent);
-  -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%);
-  border-bottom: 1px solid var(--pane-rim);
-}
-.dchip { color: var(--lg-ink); }
-.dchip[aria-pressed="true"] { background: var(--accent); border-color: rgba(255, 255, 255, 0.55); color: var(--accent-ink); text-shadow: none; }
-.dchip.add { color: var(--accent); }
-
-/* Content panes */
-.card, .ex, .folder-head, .warm, .tpl {
-  background: var(--pane); border: 1px solid var(--pane-rim); box-shadow: var(--pane-shadow);
-  -webkit-backdrop-filter: var(--pane-filter); backdrop-filter: var(--pane-filter);
-}
-.folder.done .folder-head { background: color-mix(in srgb, var(--done) 18%, var(--pane)); }
-.folder-head .fcount, .prev { background: var(--soft); border-color: var(--soft-rim); }
-.field input, .tin, .when input, textarea, .search, .done-btn, .set-ex input[type=text] { background: var(--field); border-color: var(--field-rim); }
-.set-row.on input { background: color-mix(in srgb, var(--done) 22%, transparent); }
-.mini, .ghost, .ibtn, .chip, .stepper .ibtn {
-  background: var(--soft); border-color: var(--soft-rim);
-  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.28);
-}
-.chip[aria-pressed="true"] { box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.6); }
-.primary {
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.85), inset 0 -1px 1px rgba(255, 255, 255, 0.25), 0 12px 32px rgba(var(--glow), 0.35);
-}
-.sheet-bg { background: rgba(0, 0, 0, 0.35); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
-.sheet-panel {
-  background: color-mix(in srgb, var(--bg-base) 72%, transparent); border-color: var(--pane-rim);
-  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.3), 0 -20px 40px -20px rgba(0, 0, 0, 0.6);
-  -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%);
-}
-.i-dot { background: color-mix(in srgb, var(--bg-base) 85%, transparent); }
-.ob-foot { background: linear-gradient(transparent, color-mix(in srgb, var(--bg-base) 85%, transparent) 40%); }
-h1, .hero-t { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25); }
-:root[data-mode="light"] h1, :root[data-mode="light"] .hero-t { text-shadow: none; }
 .brandmark { display: inline-flex; align-items: center; gap: 10px; }
 .brandmark b { font-size: 22px; font-weight: 700; letter-spacing: -0.4px; }
-@media (prefers-reduced-transparency: reduce) {
-  .lg { background: var(--pane); }
-}
 
 @media (max-width: 380px) {
   .ex-head { grid-template-columns: 92px 1fr; }
@@ -627,7 +540,7 @@ h1, .hero-t { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25); }
   <button class="tab" role="tab" id="tabS" data-view="S"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span class="tl">הגדרות</span></button>
 </nav>
 
-<div class="rest lg" id="rest" hidden>
+<div class="rest" id="rest" hidden>
   <span class="clock" id="restClock">1:30</span>
   <span class="lbl" id="restLbl">מנוחה בין סטים</span>
   <button id="restAdd">+30″</button>
@@ -885,7 +798,7 @@ function ensureProgram() {
 //   "s_<id>"   one finished session
 //   "p_<exId>" { src }               a custom exercise photo
 // On load the newer of local and cloud wins, and sessions/photos are merged, so a reload never drops data.
-const APP_VERSION = '29.11.2026-6';
+const APP_VERSION = '29.11.2026-7';
 const LS_KEY = 'gymAB.v1';
 const freshSettings = () => ({ names: {}, custom: {}, alts: {}, updated: 0 });
 let state = { sessions: [], drafts: {}, photos: {}, updated: 0, settings: freshSettings() };
@@ -1042,7 +955,7 @@ function draftFor(day) {
 
 
 // ---------- Liquid Glass edge refraction ----------
-// Chromium can run an SVG filter on what is behind an element (backdrop-filter: url(#…)). For each floating glass element
+// Chromium can run an SVG filter on what is behind an element (backdrop-filter: url(#…)). For the glass tab bar
 // a displacement map is drawn at its exact size: neutral grey in the middle, and red/green ramps along the rounded edge,
 // so feDisplacementMap pulls the background in from just outside the edge, the way a curved lens bends light.
 // Other browsers keep the plain CSS glass (blur, saturate, brightness).
@@ -1084,7 +997,7 @@ const LG = (() => {
     }
     el.style.webkitBackdropFilter = el.style.backdropFilter = `url(#${id}) blur(4px) saturate(160%) brightness(1.08)`;
   }
-  function update() { apply($('.tabbar'), 'tabbar', 16, 34); apply($('#rest'), 'rest', 14, 30); }
+  function update() { apply($('.tabbar'), 'tabbar', 14, 30); }
   window.addEventListener('resize', () => requestAnimationFrame(update));
   return { update, on: ok };
 })();
@@ -1111,7 +1024,7 @@ function render() {
   $('#progressRow').hidden = !w || !plan(curDay).length;
   const nd = nextDay();
   $('#dayBar').hidden = !w || days().length < 2;
-  $('#dayBar').innerHTML = days().map(d => `<button class="dchip lg${d.id === nd ? ' next' : ''}" data-day="${esc(d.id)}" aria-pressed="${d.id === curDay}">${esc(d.name || 'אימון')}</button>`).join('');
+  $('#dayBar').innerHTML = days().map(d => `<button class="dchip${d.id === nd ? ' next' : ''}" data-day="${esc(d.id)}" aria-pressed="${d.id === curDay}">${esc(d.name || 'אימון')}</button>`).join('');
   $('#title').innerHTML = view === 'S' ? 'הגדרות' : view === 'H' ? 'היסטוריה' : view === 'C' ? '<b>אירובי</b>'
     : view === 'P' ? (onboarding ? 'התוכנית <b>שלך</b>' : 'התוכנית שלי') : esc(dayName(curDay) || 'אימון');
   requestAnimationFrame(LG.update);
@@ -1925,7 +1838,7 @@ function startRest(sec) {
   // Unlock audio while we are inside the tap that started the rest
   try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === 'suspended') audio.resume(); } catch (e) {}
   clearTimeout(restTimeout); restTimeout = setTimeout(restOver, sec * 1000);
-  $('#rest').hidden = false; LG.update();
+  $('#rest').hidden = false;
   clearInterval(restTick);
   restTick = setInterval(drawRest, 250);
   drawRest();
