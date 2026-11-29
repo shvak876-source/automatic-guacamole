@@ -12,7 +12,7 @@
 <!--APP-->
 <title>imunim</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="theme-color" content="#05060a">
+<meta name="theme-color" content="#0b0c0f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
@@ -460,7 +460,7 @@ body.lock { overflow: hidden; }
    background stays sharp through them; their shape comes from bright specular rims. In Chromium an SVG displacement map
    also bends the background along their rounded edges (set up in the script); other browsers get the same glass without
    the bend. Content (cards, sheets, fields) is tinted glass with the same rims, so text and numbers stay readable.
-   A vibrant, detailed background scrolls under everything so the glass has something to bend. */
+   The background itself is plain and calm. */
 :root {
   --lg-fill: rgba(255, 255, 255, 0.02);
   --lg-filter: blur(4px) saturate(160%) brightness(1.08);
@@ -468,7 +468,7 @@ body.lock { overflow: hidden; }
   --lg-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.85), inset 0 -1px 1px rgba(255, 255, 255, 0.25), 0 12px 32px rgba(0, 0, 0, 0.2);
   --lg-text: 0 1px 4px rgba(0, 0, 0, 0.35);
   --lg-ink: #fff;
-  --pane: rgba(16, 18, 25, 0.52);         /* tinted glass behind content */
+  --pane: rgba(28, 31, 38, 0.6);          /* tinted glass behind content */
   --pane-rim: rgba(255, 255, 255, 0.13);
   --pane-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.16), 0 10px 30px rgba(0, 0, 0, 0.25);
   --pane-filter: blur(22px) saturate(170%);
@@ -476,44 +476,23 @@ body.lock { overflow: hidden; }
   --field-rim: rgba(255, 255, 255, 0.1);
   --soft: rgba(255, 255, 255, 0.07);       /* small controls on a pane */
   --soft-rim: rgba(255, 255, 255, 0.16);
-  --bg-base: #05060a;
-  --b1: color-mix(in srgb, var(--accent) 75%, transparent);
-  --b2: rgba(124, 58, 237, 0.7);
-  --b3: rgba(6, 182, 212, 0.5);
-  --b4: color-mix(in srgb, var(--accent-2) 70%, transparent);
-  --b5: rgba(236, 72, 153, 0.55);
-  --dots: rgba(255, 255, 255, 0.11);
+  --bg-base: #0b0c0f;
 }
 :root[data-mode="light"] {
   --lg-rim: rgba(255, 255, 255, 0.7);
   --lg-text: 0 1px 3px rgba(255, 255, 255, 0.7);
   --lg-ink: #14161b;
-  --pane: rgba(255, 255, 255, 0.58);
+  --pane: rgba(255, 255, 255, 0.78);
   --pane-rim: rgba(255, 255, 255, 0.75);
   --pane-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.95), 0 10px 30px rgba(30, 30, 60, 0.12);
   --field: rgba(255, 255, 255, 0.6);
   --field-rim: rgba(20, 22, 30, 0.1);
   --soft: rgba(255, 255, 255, 0.45);
   --soft-rim: rgba(20, 22, 30, 0.1);
-  --bg-base: #eceef6;
-  --b2: rgba(139, 92, 246, 0.42); --b3: rgba(6, 182, 212, 0.35); --b5: rgba(236, 72, 153, 0.35);
-  --b1: color-mix(in srgb, var(--accent) 50%, transparent); --b4: color-mix(in srgb, var(--accent-2) 45%, transparent);
-  --dots: rgba(20, 22, 30, 0.08);
+  --bg-base: #f3f4f6;
 }
-/* The background: a dot grid over colour fields that repeat down the page and scroll with it */
-body {
-  background-color: var(--bg-base);
-  background-image:
-    radial-gradient(circle at 1.5px 1.5px, var(--dots) 1.2px, transparent 1.8px),
-    radial-gradient(40% 26% at 10% 6%, var(--b1), transparent 72%),
-    radial-gradient(36% 24% at 94% 20%, var(--b2), transparent 72%),
-    radial-gradient(48% 26% at 32% 46%, var(--b3), transparent 72%),
-    radial-gradient(40% 26% at 90% 68%, var(--b4), transparent 72%),
-    radial-gradient(46% 24% at 6% 90%, var(--b5), transparent 72%);
-  background-size: 20px 20px, 100% 1700px, 100% 1700px, 100% 1700px, 100% 1700px, 100% 1700px;
-  background-repeat: repeat;
-  background-attachment: scroll;
-}
+/* A plain background */
+body { background: var(--bg-base); }
 body::before { background: color-mix(in srgb, var(--bg-base) 80%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 
 /* Crystal-clear glass */
@@ -906,7 +885,7 @@ function ensureProgram() {
 //   "s_<id>"   one finished session
 //   "p_<exId>" { src }               a custom exercise photo
 // On load the newer of local and cloud wins, and sessions/photos are merged, so a reload never drops data.
-const APP_VERSION = '29.11.2026-5';
+const APP_VERSION = '29.11.2026-6';
 const LS_KEY = 'gymAB.v1';
 const freshSettings = () => ({ names: {}, custom: {}, alts: {}, updated: 0 });
 let state = { sessions: [], drafts: {}, photos: {}, updated: 0, settings: freshSettings() };
@@ -1794,7 +1773,7 @@ function applyTheme() {
   const th = state.settings.theme || {}, r = document.documentElement;
   if (th.accent && th.accent !== 'orange') r.dataset.accent = th.accent; else delete r.dataset.accent;
   if (th.mode === 'light') r.dataset.mode = 'light'; else delete r.dataset.mode;
-  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = th.mode === 'light' ? '#eceef6' : '#05060a';
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = th.mode === 'light' ? '#f3f4f6' : '#0b0c0f';
 }
 function renderSettings() {
   const perm = 'Notification' in window ? Notification.permission : 'none';
