@@ -249,6 +249,8 @@ h1 b { color: var(--accent); font-weight: 700; }
 .heat-year { display: grid; gap: 4px; padding-top: 6px; border-top: 1px solid var(--line); }
 .heat-year .hist-row { font-size: 14px; }
 .heat { margin-inline: -12px; }  /* almost to the card's edge: every pixel goes to the squares */
+.heat svg { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.heat .c.tapped { stroke: var(--ink); stroke-width: 1.4; }
 .heat svg { display: block; width: 100%; height: auto; direction: ltr; }
 .heat .lbl { font-size: 8.5px; fill: var(--muted); font-family: inherit; }
 .heat .c { fill: var(--rest); }
@@ -798,7 +800,7 @@ function ensureProgram() {
 //   "s_<id>"   one finished session
 //   "p_<exId>" { src }               a custom exercise photo
 // On load the newer of local and cloud wins, and sessions/photos are merged, so a reload never drops data.
-const APP_VERSION = '29.11.2026-7';
+const APP_VERSION = '29.11.2026-8';
 const LS_KEY = 'gymAB.v1';
 const freshSettings = () => ({ names: {}, custom: {}, alts: {}, updated: 0 });
 let state = { sessions: [], drafts: {}, photos: {}, updated: 0, settings: freshSettings() };
@@ -1223,12 +1225,46 @@ function heatYear(year, dayMap, todayKey) {
     if (d.getDate() === 1) labels += `<text class="lbl" x="${col * C + 9}" y="9" text-anchor="middle">${HE_MONTHS[d.getMonth()]}</text>`;
     if (v) n++;
     const x = col * C, y = 14 + row * C, S = C - 1;
-    cells += `<rect class="c${v === 1 ? ' on' : v ? ' cardio' : ''}${k === todayKey ? ' today' : ''}" x="${x}" y="${y}" width="${S}" height="${S}" rx="1.2"/>`;
+    cells += `<rect class="c${v === 1 ? ' on' : v ? ' cardio' : ''}${k === todayKey ? ' today' : ''}${k === heatTapped ? ' tapped' : ''}" x="${x}" y="${y}" width="${S}" height="${S}" rx="1.2"/>`;
     // Both on one day: cardio square with the weights colour over its upper-left half
     if (v === 3) cells += `<polygon class="half" points="${x},${y} ${x + S},${y} ${x},${y + S}"/>`;
   }
   return `<div class="heat-year"><div class="hist-row"><b>${year}</b><span class="d num">${n} ימים</span></div>
-    <div class="heat"><svg viewBox="0 0 ${53 * C + C - 1} ${14 + 7 * C - 1}" role="img" aria-label="${n} ימי אימון ב-${year}">${labels}${cells}</svg></div></div>`;
+    <div class="heat"><svg data-year="${year}" viewBox="0 0 ${53 * C + C - 1} ${14 + 7 * C - 1}" role="img" aria-label="${n} ימי אימון ב-${year}. גע ביום כדי לסמן אותו">${labels}${cells}</svg></div></div>`;
+}
+// Tapping the calendar marks a day as a training day (a session with day "M"), and tapping it again clears the mark.
+// The squares are tiny on a phone, so the tap goes to the nearest day rather than needing to land inside a square.
+let heatTapped = null;
+function dayFromTap(svg, e) {
+  const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+  if (q.y < 11) return null;  // the month names
+  const C = 7, year = +svg.dataset.year, jan1 = new Date(year, 0, 1);
+  const col = Math.max(0, Math.floor(q.x / C)), row = Math.min(6, Math.max(0, Math.floor((q.y - 14) / C)));
+  const d = new Date(year, 0, 1 + col * 7 + row - jan1.getDay(), 12);
+  return d.getFullYear() === year ? d : null;
+}
+function toggleTrainingDay(d) {
+  const now = new Date(), k = dayKey(d), label = fmtDate(d.toISOString());
+  if (d > now && k !== dayKey(now)) { toast('אי אפשר לסמן יום שעוד לא הגיע'); return; }
+  const same = state.sessions.filter(s => dayKey(new Date(s.date)) === k);
+  const marks = same.filter(s => s.day === 'M'), logged = same.filter(s => s.day !== 'M' && s.day !== 'C');
+  heatTapped = k;
+  if (marks.length) {
+    state.sessions = state.sessions.filter(s => !marks.includes(s));
+    marks.forEach(s => cloudWrite('s_' + s.id, () => cloud.col.doc('s_' + s.id).delete()));
+    toast(`${label}: הסימון בוטל`);
+  } else if (logged.length) {
+    toast(`${label}: יש אימון שמור ביום הזה (${logged.map(sessionName).join(', ')})`);
+  } else {
+    const x = { id: 'm' + isoDay(d), day: 'M', date: new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12).toISOString(), ex: {} };
+    state.sessions.push(x); saveSessionRemote(x);
+    toast(`${label} סומן כיום אימון`);
+    if (navigator.vibrate) { try { navigator.vibrate(30); } catch (err) {} }
+  }
+  touch();
+  const y = window.scrollY; renderHistory(); window.scrollTo(0, y);
+  clearTimeout(toggleTrainingDay.t); toggleTrainingDay.t = setTimeout(() => { heatTapped = null; document.querySelectorAll('#history .c.tapped').forEach(c => c.classList.remove('tapped')); }, 1500);
 }
 function heatHTML(list) {
   const dayMap = new Map();  // dayKey → 1 weights, 2 cardio, 3 both
@@ -1247,6 +1283,7 @@ function heatHTML(list) {
   return `<div class="card"><h3>ימי אימון</h3>
     <div class="heat-stats"><div><b>${dayMap.size}</b><span>ימים בסך הכול</span></div><div><b>${inYear}</b><span>השנה</span></div><div><b>${streak}</b><span>שבועות ברצף</span></div></div>
     <div class="heat-legend"><span><i></i>אימון</span><span><i class="cardio"></i>אירובי</span><span><i class="both"></i>שניהם</span><span><i class="idle"></i>מנוחה</span></div>
+    <p class="note" style="margin:0">גע ביום בלוח כדי לסמן אותו כיום אימון. נגיעה נוספת מבטלת.</p>
     ${body}</div>`;
 }
 
@@ -1999,6 +2036,8 @@ function restoreBackup() {
 // History actions
 $('#history').addEventListener('click', async e => {
   const t = e.target;
+  const hsvg = t.closest('.heat svg');
+  if (hsvg) { const d = dayFromTap(hsvg, e); if (d) toggleTrainingDay(d); return; }
   const ds = t.closest('[data-delsession]');
   if (ds) {
     if (!ds.dataset.armed) { ds.dataset.armed = '1'; ds.textContent = 'לחץ שוב למחיקה'; return; }
