@@ -230,6 +230,12 @@ h1 b { background: var(--grad); -webkit-background-clip: text; background-clip: 
 .set-ex { display: grid; grid-template-columns: 52px 1fr 52px; gap: 10px; align-items: center; padding-block: 8px; border-top: 1px solid var(--line); }
 .set-ex:first-of-type { border-top: 0; }
 .set-ex .pic { width: 52px; }
+.ord-day { font-size: 13px; color: var(--muted); padding-top: 6px; }
+.ord-row { display: grid; grid-template-columns: 24px 1fr auto auto; gap: 8px; align-items: center; padding-block: 6px; border-top: 1px solid var(--line); }
+.ord-day + .ord-row { border-top: 0; }
+.ord-row .n { color: var(--muted); font-size: 13px; text-align: center; }
+.ord-row button { width: 40px; height: 36px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--ink); font-size: 16px; }
+.ord-row button:disabled { opacity: .25; }
 .set-ex.off .pic, .set-ex.off input[type=text] { opacity: .4; }
 .set-ex input[type=text] { width: 100%; min-width: 0; height: 40px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 0 10px; }
 .save-nag { width: 100%; border: 0; border-radius: var(--radius); padding: 12px 14px; background: var(--both); color: #fff; font-weight: 500; text-align: start; }
@@ -366,8 +372,13 @@ function syncCustom() {
   Object.entries(state.settings.custom || {}).forEach(([id, c]) => { EX[id] = { he: c.he || 'תרגיל חדש', en: '', img: null, custom: true }; });
 }
 const allIn = (day, group, ids) => [...ids, ...customIn(day, group)];
+// The day's muscle groups in the order the viewer set in settings.order[day] (group names); groups not listed keep the program's order
+function groups(day) {
+  const ord = (state.settings.order || {})[day] || [], pos = g => { const i = ord.indexOf(g); return i < 0 ? 1e3 : i; };
+  return PLAN[day].map((x, i) => [x, i]).sort((a, b) => pos(a[0][0]) - pos(b[0][0]) || a[1] - b[1]).map(([x]) => x);
+}
 function plan(day) {
-  return PLAN[day].map(([g, ids]) => [g, allIn(day, g, ids).filter(id => !state.settings.off[id])]).filter(([, ids]) => ids.length);
+  return groups(day).map(([g, ids]) => [g, allIn(day, g, ids).filter(id => !state.settings.off[id])]).filter(([, ids]) => ids.length);
 }
 // One set as "12 ח׳, 40 ק״ג" (ח׳ = repetitions, ק״ג = kilograms)
 const fmtSet = x => [x.r ? x.r + ' ח׳' : '', x.w ? x.w + ' ק״ג' : ''].filter(Boolean).join(', ') || '—';
@@ -376,7 +387,7 @@ function groupOf(id) {
   for (const day of ['A', 'B']) for (const [g, ids] of PLAN[day]) if (allIn(day, g, ids).includes(id)) return g;
   return 'אחר';
 }
-const GROUP_ORDER = () => [...new Set(['A', 'B'].flatMap(d => PLAN[d].map(([g]) => g))), 'אחר'];
+const GROUP_ORDER = () => [...new Set(['A', 'B'].flatMap(d => groups(d).map(([g]) => g))), 'אחר'];
 const exName = id => (state.settings.names[id] || '').trim() || (EX[id] ? EX[id].he : 'תרגיל שנמחק');
 const SETS_DEFAULT = 2, SETS_MAX = 6, REP_TOP = 12, REST_SEC = 90;
 
@@ -386,7 +397,7 @@ const SETS_DEFAULT = 2, SETS_MAX = 6, REP_TOP = 12, REST_SEC = 90;
 //   "s_<id>"   one finished session
 //   "p_<exId>" { src }               a custom exercise photo
 // On load the newer of local and cloud wins, and sessions/photos are merged, so a reload never drops data.
-const APP_VERSION = '10.11.2026-9';
+const APP_VERSION = '29.11.2026-1';
 const LS_KEY = 'gymAB.v1';
 let state = { sessions: [], drafts: {}, photos: {}, updated: 0, settings: { off: {}, names: {}, custom: {}, updated: 0 } };
 let storageOk = true;
@@ -781,8 +792,16 @@ function renderSettings() {
     <p class="note" style="margin:0">${perm === 'granted' ? 'פעיל: כשהמנוחה נגמרת תקבל התראה, צליל ורטט.' : perm === 'denied' ? 'ההתראות חסומות. אפשר להפעיל אותן בהגדרות הטלפון, תחת האתר או האפליקציה.' : perm === 'none' ? 'הדפדפן הזה לא תומך בהתראות. באייפון: הוסף את האתר למסך הבית ופתח אותו משם. בינתיים יש צליל ורטט.' : 'כשהמנוחה נגמרת תקבל התראה, גם אם האפליקציה ברקע.'}</p>
     ${perm === 'default' ? '<button class="ghost" id="askNotify">הפעלת התראות</button>' : ''}
     <button class="ghost" id="testNotify">בדיקה (5 שניות)</button></div>
+    <div class="card"><h3>סדר קבוצות השרירים</h3>
+      <p class="note" style="margin:0">בסדר הזה הקבוצות יופיעו באימון.</p>
+      ${['A', 'B'].map(day => `<div class="ord-day">אימון ${day}</div>` + groups(day).map(([g], i, a) => `
+        <div class="ord-row"><span class="n num">${i + 1}</span><span>${esc(g)}</span>
+          <button data-move="${day}" data-gi="${i}" data-dir="-1" aria-label="להזיז את ${esc(g)} למעלה"${i ? '' : ' disabled'}>↑</button>
+          <button data-move="${day}" data-gi="${i}" data-dir="1" aria-label="להזיז את ${esc(g)} למטה"${i < a.length - 1 ? '' : ' disabled'}>↓</button>
+        </div>`).join('')).join('')}
+    </div>
     <p class="note" style="margin:0">תרגיל כבוי לא מופיע באימון, וההיסטוריה שלו נשמרת. כדי להחזיר שם מקורי, מחק את כל הטקסט בתיבה.</p>`;
-  ['A', 'B'].forEach(day => PLAN[day].forEach(([group, ids]) => {
+  ['A', 'B'].forEach(day => groups(day).forEach(([group, ids]) => {
     html += `<div class="card"><h3>אימון ${day} · ${esc(group)}</h3>${allIn(day, group, ids).map(id => {
       const on = !state.settings.off[id], custom = EX[id].custom;
       return `<div class="set-ex${on ? '' : ' off'}" data-sid="${id}">
@@ -802,6 +821,19 @@ $('#settings').addEventListener('click', e => {
   if (ac || md) {
     state.settings.theme = Object.assign({}, state.settings.theme, ac ? { accent: ac.dataset.accent } : { mode: md.dataset.mode });
     applyTheme(); saveSettings(); renderSettings(); return;
+  }
+  const mv = t.closest('[data-move]');
+  if (mv) {
+    const day = mv.dataset.move, i = +mv.dataset.gi, j = i + +mv.dataset.dir, names = groups(day).map(([g]) => g);
+    if (j < 0 || j >= names.length) return;
+    [names[i], names[j]] = [names[j], names[i]];
+    state.settings.order = Object.assign({}, state.settings.order, { [day]: names });
+    // Open folders are remembered by position, so start this day fresh
+    [...openGroups].filter(k => k[0] === day).forEach(k => openGroups.delete(k));
+    saveSettings(); renderSettings();
+    const b = document.querySelector(`[data-move="${day}"][data-gi="${j}"][data-dir="${mv.dataset.dir}"]`);
+    (b && !b.disabled ? b : document.querySelector(`[data-move="${day}"][data-gi="${j}"]:not(:disabled)`))?.focus();
+    return;
   }
   if (t.id === 'askNotify') { askNotify(true); return; }
   if (t.id === 'testNotify') { askNotify(false); startRest(5); toast('בעוד 5 שניות'); return; }
