@@ -192,7 +192,8 @@ h1 b { color: var(--accent); font-weight: 700; }
 }
 .set-row.on .done-btn { background: var(--done); border-color: var(--done); color: #04120a; box-shadow: 0 4px 14px -6px var(--done); }
 .set-row.on input { background: var(--done-soft); border-color: transparent; }
-.set-tools { display: flex; gap: 6px; justify-content: flex-end; }
+.set-tools { display: flex; gap: 6px; align-items: center; }
+.grow { flex: 1; }
 .mini { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 8px; padding: 5px 12px; font-size: 13px; font-weight: 500; }
 .link { background: none; border: 0; color: var(--muted); font-size: 13px; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; }
 
@@ -249,12 +250,6 @@ h1 b { color: var(--accent); font-weight: 700; }
 .set-ex { display: grid; grid-template-columns: 52px 1fr 52px; gap: 10px; align-items: center; padding-block: 8px; border-top: 1px solid var(--line); }
 .set-ex:first-of-type { border-top: 0; }
 .set-ex .pic { width: 52px; }
-.ord-day { font-size: 13px; color: var(--muted); padding-top: 6px; }
-.ord-row { display: grid; grid-template-columns: 24px 1fr auto auto; gap: 8px; align-items: center; padding-block: 6px; border-top: 1px solid var(--line); }
-.ord-day + .ord-row { border-top: 0; }
-.ord-row .n { color: var(--muted); font-size: 13px; text-align: center; }
-.ord-row button { width: 40px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--ink); font-size: 18px; }
-.ord-row button:disabled { opacity: .25; }
 .set-ex.off .pic, .set-ex.off input[type=text] { opacity: .4; }
 .set-ex input[type=text] { width: 100%; min-width: 0; height: 40px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 0 10px; }
 .save-nag { width: 100%; border: 0; border-radius: var(--radius); padding: 12px 14px; background: var(--both); color: #fff; font-weight: 500; text-align: start; }
@@ -304,6 +299,103 @@ textarea { width: 100%; min-height: 110px; border: 1px solid var(--line); border
   background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 500; max-width: calc(100% - 32px);
   box-shadow: 0 10px 30px -10px rgba(0,0,0,.5);
 }
+/* Day switcher under the title */
+.daybar { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+.daybar::-webkit-scrollbar { display: none; }
+.dchip { position: relative; flex: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.dchip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.dchip.next::after { content: ""; position: absolute; top: 3px; inset-inline-end: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.dchip.next[aria-pressed="true"]::after { background: var(--accent-ink); }
+.dchip.add { color: var(--accent); border-style: dashed; display: inline-flex; align-items: center; gap: 4px; }
+body.no-tabs { padding-bottom: 120px; }
+
+/* Exercise swapped for today (machine taken) */
+.mini { display: inline-flex; align-items: center; gap: 5px; }
+.mini .ic { font-size: 14px; }
+.swap-btn { color: var(--ink); }
+.swapped { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 12.5px; color: var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 4px 8px; }
+.swapped .ic { font-size: 14px; }
+.swapped b { font-weight: 600; }
+.swapped .link { font-size: 12.5px; padding: 0; color: var(--ink); }
+.ex.is-alt { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.empty-card { text-align: center; justify-items: center; padding: 28px 18px; }
+.empty-card .primary { max-width: 320px; }
+
+/* Welcome: pick where the program starts */
+.hero { display: grid; gap: 10px; justify-items: start; padding-top: 28px; }
+.hero-ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--grad); color: var(--accent-ink); font-size: 30px; }
+.hero-t { font-size: 30px; line-height: 1.15; }
+.tpl-list { display: grid; gap: 10px; }
+.tpl { display: grid; gap: 10px; text-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; color: var(--ink); }
+.tpl:active { border-color: var(--accent); }
+.tpl-top { display: grid; gap: 2px; }
+.tpl-top b { font-size: 18px; font-weight: 700; }
+.tpl-days { display: grid; gap: 4px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+.tpl-days em { font-style: normal; color: var(--ink); font-weight: 600; margin-inline-end: 6px; }
+
+/* Program editor */
+.intro p { margin: 0; font-size: 14px; }
+.pdays { display: flex; flex-wrap: wrap; gap: 6px; }
+.fl { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.tin { width: 100%; min-width: 0; height: 42px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 0 12px; color: var(--ink); font-size: 16px; }
+.tin.big { font-size: 18px; font-weight: 600; height: 46px; }
+.tin:focus { border-color: var(--accent); outline: none; }
+.ptools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ibtn { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--ink); font-size: 18px; padding: 0; }
+.ibtn:disabled { opacity: .25; }
+.ibtn.danger, .mini.danger { color: #f87171; }
+:root[data-mode="light"] .ibtn.danger, :root[data-mode="light"] .mini.danger { color: #b91c1c; }
+.armed { background: #b91c1c !important; color: #fff !important; border-color: #b91c1c !important; }
+.pg-head { display: flex; align-items: center; gap: 6px; }
+.pg-head .gname { font-weight: 600; font-size: 17px; }
+.prow { border-top: 1px solid var(--line); }
+.pg-head + .prow { border-top: 0; }
+.prow-main { width: 100%; display: flex; align-items: center; gap: 12px; background: none; border: 0; padding: 10px 0; text-align: start; color: var(--ink); }
+.pn { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.pn b { font-weight: 600; font-size: 15px; line-height: 1.3; }
+.pn small { font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chev { color: var(--muted); font-size: 18px; transition: transform .2s; }
+.prow.open .chev { transform: rotate(180deg); }
+.prow-edit { display: grid; gap: 10px; padding: 2px 0 14px; }
+.opt { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+.opt .chips { gap: 6px; }
+.stepper { display: inline-flex; align-items: center; gap: 12px; }
+.stepper b { min-width: 20px; text-align: center; font-size: 18px; color: var(--ink); }
+.thumb { flex: none; width: 48px; height: 40px; border-radius: 8px; overflow: hidden; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); font-size: 20px; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb:has(.ic) { background: var(--surface-2); }
+.add-ex { display: inline-flex; align-items: center; gap: 6px; }
+.ob-foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(transparent, var(--bg) 35%); }
+.ob-foot .primary { max-width: 608px; margin-inline: auto; display: block; }
+
+/* Exercise picker: a sheet from the bottom with search, muscle filter and the library */
+body.lock { overflow: hidden; }
+.sheet { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end; }
+.sheet-bg { position: absolute; inset: 0; background: rgba(0,0,0,.55); }
+.sheet-panel {
+  position: relative; display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 640px; margin-inline: auto;
+  height: min(88vh, 88dvh); background: var(--surface); border-radius: 20px 20px 0 0; border: 1px solid var(--line); border-bottom: 0;
+  padding: 14px 16px calc(10px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -20px 40px -20px rgba(0,0,0,.6);
+}
+.sheet-head { display: flex; align-items: flex-start; gap: 10px; }
+.sheet-t { flex: 1; display: grid; gap: 2px; }
+.sheet-t b { font-size: 17px; }
+.search { display: flex; align-items: center; gap: 8px; height: 46px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); padding: 0 12px; color: var(--muted); font-size: 18px; }
+.search:focus-within { border-color: var(--accent); }
+.search input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: none; font-size: 16px; color: var(--ink); }
+.chips.areas { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; flex: none; }
+.chips.areas::-webkit-scrollbar { display: none; }
+.chips.areas .chip { flex: none; padding: 6px 12px; font-size: 14px; }
+.pk-list { flex: 1; overflow-y: auto; overscroll-behavior: contain; margin-inline: -16px; padding: 0 16px 8px; }
+.pk-sec { font-size: 12px; font-weight: 600; color: var(--accent); padding: 12px 0 4px; }
+.pk-row { width: 100%; display: flex; align-items: center; gap: 12px; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 9px 0; text-align: start; color: var(--ink); }
+.pk-act { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--accent); }
+.pk-act .ic { font-size: 20px; }
+.pk-row.used .pk-act { color: var(--done); }
+.pk-row.used .pk-act .ic { font-size: 15px; }
+.pk-row.new .thumb { background: var(--accent-soft); color: var(--accent); }
+.more { width: 100%; margin-top: 10px; }
+
 @media (max-width: 380px) {
   .ex-head { grid-template-columns: 92px 1fr; }
   .pic { width: 92px; }
@@ -313,12 +405,14 @@ textarea { width: 100%; min-height: 110px; border: 1px solid var(--line); border
 <!--/APP-HEAD-->
 </head>
 <body>
-<div class="wrap">
+<section id="welcome" class="wrap" hidden></section>
+<div class="wrap" id="app" hidden>
   <header class="top">
     <div class="brand">
-      <h1>אימון <b>A</b></h1>
+      <h1 id="title">אימון</h1>
       <span class="note" id="syncNote" style="margin-inline-start:auto"></span>
     </div>
+    <div class="daybar" id="dayBar" hidden></div>
     <div class="progress" id="progressRow">
       <div class="bar"><i id="barFill"></i></div>
       <span class="num" id="progressTxt">0/0</span>
@@ -328,14 +422,15 @@ textarea { width: 100%; min-height: 110px; border: 1px solid var(--line); border
   <main id="workout" class="wrap" style="margin:0"></main>
   <section id="cardio" class="wrap" style="margin:0" hidden></section>
   <section id="history" class="wrap" style="margin:0" hidden></section>
+  <section id="program" class="wrap" style="margin:0" hidden></section>
   <section id="settings" class="wrap" style="margin:0" hidden></section>
 </div>
 
-<nav class="tabbar tabs" role="tablist" aria-label="ניווט">
-  <button class="tab" role="tab" id="tabA" data-view="A"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg><span class="tl">אימון A</span></button>
-  <button class="tab" role="tab" id="tabB" data-view="B"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg><span class="tl">אימון B</span></button>
+<nav class="tabbar tabs" role="tablist" aria-label="ניווט" hidden>
+  <button class="tab" role="tab" id="tabW" data-view="W"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg><span class="tl">אימון</span></button>
   <button class="tab" role="tab" id="tabC" data-view="C"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg><span class="tl">אירובי</span></button>
   <button class="tab" role="tab" id="tabH" data-view="H"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 16v-4M12.5 16V8M17 16v-6"/></svg><span class="tl">היסטוריה</span></button>
+  <button class="tab" role="tab" id="tabP" data-view="P"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg><span class="tl">תוכנית</span></button>
   <button class="tab" role="tab" id="tabS" data-view="S"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span class="tl">הגדרות</span></button>
 </nav>
 
@@ -348,89 +443,160 @@ textarea { width: 100%; min-height: 110px; border: 1px solid var(--line); border
 <div class="toast" id="toast" hidden></div>
 <input type="file" id="photoInput" accept="image/*" hidden>
 
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="pkTitle">
+    <div class="sheet-head">
+      <div class="sheet-t"><b id="pkTitle"></b><small class="note" id="pkSub"></small></div>
+      <button class="ibtn" data-close aria-label="סגירה"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <label class="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="pkQ" type="search" placeholder="חיפוש תרגיל, בעברית או באנגלית" autocomplete="off" enterkeyhint="search"></label>
+    <div class="chips areas" id="pkAreas"></div>
+    <div class="pk-list" id="pkList"></div>
+  </div>
+</div>
+
 <script>
 (() => {
 'use strict';
 
-// Line icons (24×24, stroked in the text colour)
-const ICONS = {
-  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-  camera: '<path d="M4 8.5h3l1.8-2.5h6.4L17 8.5h3v10H4z"/><circle cx="12" cy="13.2" r="3.2"/>',
-  undo: '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v4h4"/>',
-  up: '<path d="M6 15l6-6 6 6"/>', down: '<path d="M6 9l6 6 6-6"/>',
-  dumbbell: '<path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>',
-};
-const icon = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
+// ---------- Exercise library ----------
+// 622 strength exercises from free-exercise-db (Unlicense): [id, Hebrew name or '', English name, muscle, equipment, picture folder if not the id].
+// The 18 exercises of the original A/B card keep their short ids (legpress, dbbench, ...) so old workouts stay linked.
+const LIB = [["Cable_Chest_Press","לחיצת חזה בכבלים","Cable Chest Press",0,2,0],["Standing_Cable_Chest_Press","לחיצת חזה בכבלים בעמידה","Standing Cable Chest Press",0,2,0],["Incline_Cable_Chest_Press","לחיצת חזה בכבלים בשיפוע","Incline Cable Chest Press",0,2,0],["Barbell_Bench_Press_-_Medium_Grip","לחיצת חזה במוט","Barbell Bench Press - Medium Grip",0,0,0],["Wide-Grip_Barbell_Bench_Press","לחיצת חזה במוט באחיזה רחבה","Wide-Grip Barbell Bench Press",0,0,0],["Leverage_Chest_Press","לחיצת חזה במכונה","Leverage Chest Press",0,3,0],["Machine_Bench_Press","לחיצת חזה במכונה בשכיבה","Machine Bench Press",0,3,0],["dbbench","לחיצת חזה במשקולות","Dumbbell Bench Press",0,1,"Dumbbell_Bench_Press"],["Dumbbell_Bench_Press_with_Neutral_Grip","לחיצת חזה במשקולות באחיזה ניטרלית","Dumbbell Bench Press with Neutral Grip",0,1,0],["Smith_Machine_Bench_Press","לחיצת חזה בסמית׳","Smith Machine Bench Press",0,3,0],["Barbell_Incline_Bench_Press_-_Medium_Grip","לחיצת חזה בשיפוע במוט","Barbell Incline Bench Press - Medium Grip",0,0,0],["Leverage_Incline_Chest_Press","לחיצת חזה בשיפוע במכונה","Leverage Incline Chest Press",0,3,0],["incdb","לחיצת חזה בשיפוע במשקולות","Incline Dumbbell Press",0,1,"Incline_Dumbbell_Press"],["Hammer_Grip_Incline_DB_Bench_Press","לחיצת חזה בשיפוע במשקולות באחיזת פטיש","Hammer Grip Incline DB Bench Press",0,1,0],["Smith_Machine_Incline_Bench_Press","לחיצת חזה בשיפוע בסמית׳","Smith Machine Incline Bench Press",0,3,0],["Decline_Barbell_Bench_Press","לחיצת חזה בשיפוע שלילי במוט","Decline Barbell Bench Press",0,0,0],["Leverage_Decline_Chest_Press","לחיצת חזה בשיפוע שלילי במכונה","Leverage Decline Chest Press",0,3,0],["Decline_Dumbbell_Bench_Press","לחיצת חזה בשיפוע שלילי במשקולות","Decline Dumbbell Bench Press",0,1,0],["Smith_Machine_Decline_Press","לחיצת חזה בשיפוע שלילי בסמית׳","Smith Machine Decline Press",0,3,0],["Svend_Press","לחיצת סוונד","Svend Press",0,11,0],["Dips_-_Chest_Version","מקבילים לחזה","Dips - Chest Version",0,11,0],["pullover","פול אובר במשקולת","Straight-Arm Dumbbell Pullover",0,1,"Straight-Arm_Dumbbell_Pullover"],["Bent-Arm_Dumbbell_Pullover","פול אובר במשקולת בזרוע כפופה","Bent-Arm Dumbbell Pullover",0,1,0],["Incline_Cable_Flye","פרפר בכבלים בשיפוע","Incline Cable Flye",0,2,0],["Flat_Bench_Cable_Flyes","פרפר בכבלים על ספסל","Flat Bench Cable Flyes",0,2,0],["Dumbbell_Flyes","פרפר במשקולות","Dumbbell Flyes",0,1,0],["Incline_Dumbbell_Flyes","פרפר בשיפוע במשקולות","Incline Dumbbell Flyes",0,1,0],["Decline_Dumbbell_Flyes","פרפר בשיפוע שלילי במשקולות","Decline Dumbbell Flyes",0,1,0],["pecfly","פרפר חזה במכונה","Butterfly",0,3,"Butterfly"],["Single-Arm_Cable_Crossover","קרוס אובר ביד אחת","Single-Arm Cable Crossover",0,2,0],["Cable_Crossover","קרוס אובר בכבלים","Cable Crossover",0,2,0],["Low_Cable_Crossover","קרוס אובר מלמטה","Low Cable Crossover",0,2,0],["Pushups","שכיבות סמיכה","Pushups",0,4,0],["Incline_Push-Up","שכיבות סמיכה בשיפוע","Incline Push-Up",0,4,0],["Decline_Push-Up","שכיבות סמיכה בשיפוע שלילי","Decline Push-Up",0,11,0],["Push-Ups_With_Feet_Elevated","שכיבות סמיכה עם רגליים מוגבהות","Push-Ups With Feet Elevated",0,4,0],["Push-Up_Wide","שכיבות סמיכה רחבות","Push-Up Wide",0,4,0],["Alternating_Floor_Press","","Alternating Floor Press",0,5,0],["Around_The_Worlds","","Around The Worlds",0,1,0],["Barbell_Guillotine_Bench_Press","","Barbell Guillotine Bench Press",0,0,0],["Bench_Press_-_With_Bands","","Bench Press - With Bands",0,6,0],["Bodyweight_Flyes","","Bodyweight Flyes",0,7,0],["Cable_Iron_Cross","","Cable Iron Cross",0,2,0],["Chain_Press","","Chain Press",0,11,0],["Clock_Push-Up","","Clock Push-Up",0,4,0],["Cross_Over_-_With_Bands","","Cross Over - With Bands",0,6,0],["Decline_Smith_Press","","Decline Smith Press",0,3,0],["Extended_Range_One-Arm_Kettlebell_Floor_Press","","Extended Range One-Arm Kettlebell Floor Press",0,5,0],["Front_Raise_And_Pullover","","Front Raise And Pullover",0,0,0],["Incline_Dumbbell_Bench_With_Palms_Facing_In","","Incline Dumbbell Bench With Palms Facing In",0,1,0],["Incline_Dumbbell_Flyes_-_With_A_Twist","","Incline Dumbbell Flyes - With A Twist",0,1,0],["Incline_Push-Up_Medium","","Incline Push-Up Medium",0,4,0],["Incline_Push-Up_Reverse_Grip","","Incline Push-Up Reverse Grip",0,4,0],["Incline_Push-Up_Wide","","Incline Push-Up Wide",0,4,0],["Isometric_Wipers","","Isometric Wipers",0,4,0],["Leg-Over_Floor_Press","","Leg-Over Floor Press",0,5,0],["Neck_Press","","Neck Press",0,0,0],["One_Arm_Dumbbell_Bench_Press","","One Arm Dumbbell Bench Press",0,1,0],["One-Arm_Flat_Bench_Dumbbell_Flye","","One-Arm Flat Bench Dumbbell Flye",0,1,0],["One-Arm_Kettlebell_Floor_Press","","One-Arm Kettlebell Floor Press",0,5,0],["Plyo_Kettlebell_Pushups","","Plyo Kettlebell Pushups",0,5,0],["Push_Up_to_Side_Plank","","Push Up to Side Plank",0,4,0],["Push-Ups_With_Feet_On_An_Exercise_Ball","","Push-Ups With Feet On An Exercise Ball",0,9,0],["Pushups_Close_and_Wide_Hand_Positions","","Pushups (Close and Wide Hand Positions)",0,4,0],["Single-Arm_Push-Up","","Single-Arm Push-Up",0,4,0],["Suspended_Push-Up","","Suspended Push-Up",0,11,0],["Wide-Grip_Decline_Barbell_Bench_Press","","Wide-Grip Decline Barbell Bench Press",0,0,0],["Wide-Grip_Decline_Barbell_Pullover","","Wide-Grip Decline Barbell Pullover",0,0,0],["Bent_Over_Two-Dumbbell_Row","חתירה בהטיה עם שתי משקולות","Bent Over Two-Dumbbell Row",1,1,0],["Seated_One-arm_Cable_Pulley_Rows","חתירה בכבל ביד אחת","Seated One-arm Cable Pulley Rows",1,2,0],["Seated_Cable_Rows","חתירה בכבל בישיבה","Seated Cable Rows",1,2,0],["Elevated_Cable_Rows","חתירה בכבל מוגבהת","Elevated Cable Rows",1,2,0],["Reverse_Grip_Bent-Over_Rows","חתירה במוט באחיזה הפוכה","Reverse Grip Bent-Over Rows",1,0,0],["Bent_Over_Barbell_Row","חתירה במוט בהטיה","Bent Over Barbell Row",1,0,0],["Bent_Over_Two-Arm_Long_Bar_Row","חתירה במוט לנדמיין","Bent Over Two-Arm Long Bar Row",1,0,0],["row","חתירה במכונה","Leverage Iso Row",1,3,"Leverage_Iso_Row"],["Dumbbell_Incline_Row","חתירה במשקולות על ספסל משופע","Dumbbell Incline Row",1,1,0],["One-Arm_Dumbbell_Row","חתירה במשקולת ביד אחת","One-Arm Dumbbell Row",1,1,0],["Smith_Machine_Bent_Over_Row","חתירה בסמית׳","Smith Machine Bent Over Row",1,3,0],["Leverage_High_Row","חתירה גבוהה במכונה","Leverage High Row",1,3,0],["Inverted_Row","חתירה הפוכה במשקל גוף","Inverted Row",1,11,0],["T-Bar_Row_with_Handle","חתירת T","T-Bar Row with Handle",1,0,0],["Lying_T-Bar_Row","חתירת T בשכיבה","Lying T-Bar Row",1,3,0],["Pullups","מתח","Pullups",1,4,0],["Chin-Up","מתח באחיזה הפוכה","Chin-Up",1,4,0],["Band_Assisted_Pull-Up","מתח בעזרת גומייה","Band Assisted Pull-Up",1,11,0],["Weighted_Pull_Ups","מתח עם משקל","Weighted Pull Ups",1,11,0],["Straight-Arm_Pulldown","פול אובר בכבל בידיים ישרות","Straight-Arm Pulldown",1,2,0],["Rope_Straight-Arm_Pulldown","פול אובר בכבל עם חבל","Rope Straight-Arm Pulldown",1,2,0],["Underhand_Cable_Pulldowns","פולי עליון באחיזה הפוכה","Underhand Cable Pulldowns",1,2,0],["Close-Grip_Front_Lat_Pulldown","פולי עליון באחיזה צרה","Close-Grip Front Lat Pulldown",1,2,0],["latpull","פולי עליון באחיזה רחבה","Wide-Grip Lat Pulldown",1,2,"Wide-Grip_Lat_Pulldown"],["One_Arm_Lat_Pulldown","פולי עליון ביד אחת","One Arm Lat Pulldown",1,2,0],["Wide-Grip_Pulldown_Behind_The_Neck","פולי עליון מאחורי הראש","Wide-Grip Pulldown Behind The Neck",1,2,0],["V-Bar_Pulldown","פולי עליון עם ידית V","V-Bar Pulldown",1,2,0],["Alternating_Kettlebell_Row","","Alternating Kettlebell Row",1,5,0],["Alternating_Renegade_Row","","Alternating Renegade Row",1,5,0],["Bent_Over_One-Arm_Long_Bar_Row","","Bent Over One-Arm Long Bar Row",1,0,0],["Bent_Over_Two-Dumbbell_Row_With_Palms_In","","Bent Over Two-Dumbbell Row With Palms In",1,1,0],["Bent-Arm_Barbell_Pullover","","Bent-Arm Barbell Pullover",1,0,0],["Bodyweight_Mid_Row","","Bodyweight Mid Row",1,11,0],["Cable_Incline_Pushdown","","Cable Incline Pushdown",1,2,0],["Full_Range-Of-Motion_Lat_Pulldown","","Full Range-Of-Motion Lat Pulldown",1,2,0],["Gironda_Sternum_Chins","","Gironda Sternum Chins",1,11,0],["Incline_Bench_Pull","","Incline Bench Pull",1,0,0],["Inverted_Row_with_Straps","","Inverted Row with Straps",1,11,0],["Kipping_Muscle_Up","","Kipping Muscle Up",1,11,0],["Kneeling_High_Pulley_Row","","Kneeling High Pulley Row",1,2,0],["Kneeling_Single-Arm_High_Pulley_Row","","Kneeling Single-Arm High Pulley Row",1,2,0],["London_Bridges","","London Bridges",1,11,0],["Lying_Cambered_Barbell_Row","","Lying Cambered Barbell Row",1,0,0],["Middle_Back_Shrug","","Middle Back Shrug",1,1,0],["Mixed_Grip_Chin","","Mixed Grip Chin",1,11,0],["Muscle_Up","","Muscle Up",1,11,0],["One_Arm_Chin-Up","","One Arm Chin-Up",1,11,0],["One-Arm_Kettlebell_Row","","One-Arm Kettlebell Row",1,5,0],["One-Arm_Long_Bar_Row","","One-Arm Long Bar Row",1,0,0],["Rocky_Pull-Ups_Pulldowns","","Rocky Pull-Ups/Pulldowns",1,11,0],["Rope_Climb","","Rope Climb",1,11,0],["Shotgun_Row","","Shotgun Row",1,2,0],["Side_To_Side_Chins","","Side To Side Chins",1,11,0],["Sled_Row","","Sled Row",1,11,0],["Straight_Bar_Bench_Mid_Rows","","Straight Bar Bench Mid Rows",1,0,0],["Suspended_Row","","Suspended Row",1,11,0],["Two-Arm_Kettlebell_Row","","Two-Arm Kettlebell Row",1,5,0],["V-Bar_Pullup","","V-Bar Pullup",1,4,0],["Wide-Grip_Rear_Pull-Up","","Wide-Grip Rear Pull-Up",1,4,0],["lowback","גב תחתון במשקולת","Hyperextensions (Back Extensions)",2,11,"Hyperextensions_Back_Extensions"],["Weighted_Ball_Hyperextension","גב תחתון על כדור","Weighted Ball Hyperextension",2,9,0],["Barbell_Deadlift","דדליפט","Barbell Deadlift",2,0,0],["Rack_Pulls","ראק פול","Rack Pulls",2,0,0],["Deadlift_with_Bands","","Deadlift with Bands",2,0,0],["Deadlift_with_Chains","","Deadlift with Chains",2,0,0],["Deficit_Deadlift","","Deficit Deadlift",2,0,0],["Hyperextensions_With_No_Hyperextension_Bench","","Hyperextensions With No Hyperextension Bench",2,4,0],["Rack_Pull_with_Bands","","Rack Pull with Bands",2,0,0],["Reverse_Band_Deadlift","","Reverse Band Deadlift",2,0,0],["Seated_Good_Mornings","","Seated Good Mornings",2,0,0],["Stiff_Leg_Barbell_Good_Morning","","Stiff Leg Barbell Good Morning",2,0,0],["Upright_Cable_Row","חתירה אנכית בכבל","Upright Cable Row",3,2,0],["Standing_Dumbbell_Upright_Row","חתירה אנכית במשקולות","Standing Dumbbell Upright Row",3,1,0],["Smith_Machine_Upright_Row","חתירה אנכית בסמית׳","Smith Machine Upright Row",3,3,0],["Cable_Shrugs","כיווץ כתפיים בכבל","Cable Shrugs",3,2,0],["Barbell_Shrug","כיווץ כתפיים במוט","Barbell Shrug",3,0,0],["Leverage_Shrug","כיווץ כתפיים במכונה","Leverage Shrug",3,3,0],["Dumbbell_Shrug","כיווץ כתפיים במשקולות","Dumbbell Shrug",3,1,0],["Barbell_Shrug_Behind_The_Back","","Barbell Shrug Behind The Back",3,0,0],["Calf-Machine_Shoulder_Shrug","","Calf-Machine Shoulder Shrug",3,3,0],["Kettlebell_Sumo_High_Pull","","Kettlebell Sumo High Pull",3,5,0],["Scapular_Pull-Up","","Scapular Pull-Up",3,11,0],["Smith_Machine_Behind_the_Back_Shrug","","Smith Machine Behind the Back Shrug",3,3,0],["Upright_Row_-_With_Bands","","Upright Row - With Bands",3,6,0],["Clean_and_Press","הנפה ולחיצה","Clean and Press",4,0,0],["Side_Laterals_to_Front_Raise","הרחקה צידית והרמה קדמית","Side Laterals to Front Raise",4,1,0],["One-Arm_Side_Laterals","הרחקת כתף ביד אחת","One-Arm Side Laterals",4,1,0],["Standing_Low-Pulley_Deltoid_Raise","הרחקת כתף בכבל","Standing Low-Pulley Deltoid Raise",4,2,0],["Lateral_Raise_-_With_Bands","הרחקת כתפיים בגומייה","Lateral Raise - With Bands",4,6,0],["Seated_Side_Lateral_Raise","הרחקת כתפיים בישיבה","Seated Side Lateral Raise",4,1,0],["Cable_Seated_Lateral_Raise","הרחקת כתפיים בכבל בישיבה","Cable Seated Lateral Raise",4,2,0],["lateral","הרחקת כתפיים במשקולות","Side Lateral Raise",4,1,"Side_Lateral_Raise"],["Front_Cable_Raise","הרמה קדמית בכבל","Front Cable Raise",4,2,0],["Standing_Front_Barbell_Raise_Over_Head","הרמה קדמית במוט","Standing Front Barbell Raise Over Head",4,0,0],["Front_Dumbbell_Raise","הרמה קדמית במשקולות","Front Dumbbell Raise",4,1,0],["Front_Plate_Raise","הרמה קדמית עם צלחת","Front Plate Raise",4,11,0],["Upright_Barbell_Row","חתירה אנכית במוט","Upright Barbell Row",4,0,0],["Seated_Bent-Over_Rear_Delt_Raise","כתף אחורית בהטיה בישיבה","Seated Bent-Over Rear Delt Raise",4,1,0],["reardelt","כתף אחורית במכונת פרפר","Reverse Machine Flyes",4,3,"Reverse_Machine_Flyes"],["Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench","כתף אחורית עם ראש על ספסל","Bent Over Dumbbell Rear Delt Raise With Head On Bench",4,1,0],["Seated_Barbell_Military_Press","לחיצה צבאית בישיבה","Seated Barbell Military Press",4,0,0],["Standing_Military_Press","לחיצה צבאית בעמידה","Standing Military Press",4,0,0],["Arnold_Dumbbell_Press","לחיצת ארנולד","Arnold Dumbbell Press",4,1,0],["Cable_Shoulder_Press","לחיצת כתפיים בכבלים","Cable Shoulder Press",4,2,0],["Barbell_Shoulder_Press","לחיצת כתפיים במוט","Barbell Shoulder Press",4,0,0],["Machine_Shoulder_Military_Press","לחיצת כתפיים במכונה","Machine Shoulder (Military) Press",4,3,0],["Leverage_Shoulder_Press","לחיצת כתפיים במכונת מנוף","Leverage Shoulder Press",4,3,0],["shpress","לחיצת כתפיים במשקולות","Dumbbell Shoulder Press",4,1,"Dumbbell_Shoulder_Press"],["Seated_Dumbbell_Press","לחיצת כתפיים במשקולות בישיבה","Seated Dumbbell Press",4,1,0],["Standing_Dumbbell_Press","לחיצת כתפיים במשקולות בעמידה","Standing Dumbbell Press",4,1,0],["Smith_Machine_Overhead_Shoulder_Press","לחיצת כתפיים בסמית׳","Smith Machine Overhead Shoulder Press",4,3,0],["External_Rotation_with_Cable","סיבוב חיצוני בכבל","External Rotation with Cable",4,2,0],["External_Rotation","סיבוב חיצוני במשקולת","External Rotation",4,1,0],["Cable_Internal_Rotation","סיבוב פנימי בכבל","Cable Internal Rotation",4,2,0],["Face_Pull","פייס פול","Face Pull",4,2,0],["Cable_Rear_Delt_Fly","פרפר הפוך בכבלים","Cable Rear Delt Fly",4,2,0],["Reverse_Flyes","פרפר הפוך במשקולות","Reverse Flyes",4,1,0],["Band_Pull_Apart","פתיחת גומייה","Band Pull Apart",4,6,0],["Handstand_Push-Ups","שכיבות סמיכה בעמידת ידיים","Handstand Push-Ups",4,4,0],["Alternating_Cable_Shoulder_Press","","Alternating Cable Shoulder Press",4,2,0],["Alternating_Deltoid_Raise","","Alternating Deltoid Raise",4,1,0],["Alternating_Kettlebell_Press","","Alternating Kettlebell Press",4,5,0],["Anti-Gravity_Press","","Anti-Gravity Press",4,0,0],["Back_Flyes_-_With_Bands","","Back Flyes - With Bands",4,6,0],["Barbell_Incline_Shoulder_Raise","","Barbell Incline Shoulder Raise",4,0,0],["Barbell_Rear_Delt_Row","","Barbell Rear Delt Row",4,0,0],["Battling_Ropes","","Battling Ropes",4,11,0],["Bent_Over_Low-Pulley_Side_Lateral","","Bent Over Low-Pulley Side Lateral",4,2,0],["Bradford_Rocky_Presses","","Bradford/Rocky Presses",4,0,0],["Cable_Rope_Rear-Delt_Rows","","Cable Rope Rear-Delt Rows",4,2,0],["Car_Drivers","","Car Drivers",4,0,0],["Cuban_Press","","Cuban Press",4,1,0],["Double_Kettlebell_Jerk","","Double Kettlebell Jerk",4,5,0],["Double_Kettlebell_Push_Press","","Double Kettlebell Push Press",4,5,0],["Double_Kettlebell_Snatch","","Double Kettlebell Snatch",4,5,0],["Dumbbell_Incline_Shoulder_Raise","","Dumbbell Incline Shoulder Raise",4,1,0],["Dumbbell_Lying_One-Arm_Rear_Lateral_Raise","","Dumbbell Lying One-Arm Rear Lateral Raise",4,1,0],["Dumbbell_Lying_Rear_Lateral_Raise","","Dumbbell Lying Rear Lateral Raise",4,1,0],["Dumbbell_One-Arm_Shoulder_Press","","Dumbbell One-Arm Shoulder Press",4,1,0],["Dumbbell_One-Arm_Upright_Row","","Dumbbell One-Arm Upright Row",4,1,0],["Dumbbell_Raise","","Dumbbell Raise",4,1,0],["Dumbbell_Scaption","","Dumbbell Scaption",4,1,0],["External_Rotation_with_Band","","External Rotation with Band",4,6,0],["Front_Incline_Dumbbell_Raise","","Front Incline Dumbbell Raise",4,1,0],["Front_Two-Dumbbell_Raise","","Front Two-Dumbbell Raise",4,1,0],["Internal_Rotation_with_Band","","Internal Rotation with Band",4,6,0],["Iron_Cross","","Iron Cross",4,1,0],["Kettlebell_Arnold_Press","","Kettlebell Arnold Press",4,5,0],["Kettlebell_Halo","","Kettlebell Halo",4,5,0],["Kettlebell_Halo_With_Overhead_Extension","","Kettlebell Halo with Overhead Extension",4,5,0],["Kettlebell_Pirate_Ships","","Kettlebell Pirate Ships",4,5,0],["Kettlebell_Seated_Press","","Kettlebell Seated Press",4,5,0],["Kettlebell_Seesaw_Press","","Kettlebell Seesaw Press",4,5,0],["Kettlebell_Thruster","","Kettlebell Thruster",4,5,0],["Kettlebell_Turkish_Get-Up_Lunge_style","","Kettlebell Turkish Get-Up (Lunge style)",4,5,0],["Kettlebell_Turkish_Get-Up_Squat_style","","Kettlebell Turkish Get-Up (Squat style)",4,5,0],["Landmine_Linear_Jammer","","Landmine Linear Jammer",4,0,0],["Low_Pulley_Row_To_Neck","","Low Pulley Row To Neck",4,2,0],["Lying_One-Arm_Lateral_Raise","","Lying One-Arm Lateral Raise",4,1,0],["Lying_Rear_Delt_Raise","","Lying Rear Delt Raise",4,1,0],["One-Arm_Incline_Lateral_Raise","","One-Arm Incline Lateral Raise",4,1,0],["One-Arm_Kettlebell_Clean_and_Jerk","","One-Arm Kettlebell Clean and Jerk",4,5,0],["One-Arm_Kettlebell_Jerk","","One-Arm Kettlebell Jerk",4,5,0],["One-Arm_Kettlebell_Military_Press_To_The_Side","","One-Arm Kettlebell Military Press To The Side",4,5,0],["One-Arm_Kettlebell_Para_Press","","One-Arm Kettlebell Para Press",4,5,0],["One-Arm_Kettlebell_Push_Press","","One-Arm Kettlebell Push Press",4,5,0],["One-Arm_Kettlebell_Snatch","","One-Arm Kettlebell Snatch",4,5,0],["One-Arm_Kettlebell_Split_Jerk","","One-Arm Kettlebell Split Jerk",4,5,0],["One-Arm_Kettlebell_Split_Snatch","","One-Arm Kettlebell Split Snatch",4,5,0],["Power_Partials","","Power Partials",4,1,0],["Reverse_Flyes_With_External_Rotation","","Reverse Flyes With External Rotation",4,1,0],["Seated_Cable_Shoulder_Press","","Seated Cable Shoulder Press",4,2,0],["See-Saw_Press_Alternating_Side_Press","","See-Saw Press (Alternating Side Press)",4,1,0],["Shoulder_Press_-_With_Bands","","Shoulder Press - With Bands",4,6,0],["Single_Dumbbell_Raise","","Single Dumbbell Raise",4,1,0],["Single-Arm_Linear_Jammer","","Single-Arm Linear Jammer",4,0,0],["Sled_Overhead_Backward_Walk","","Sled Overhead Backward Walk",4,11,0],["Sled_Reverse_Flye","","Sled Reverse Flye",4,11,0],["Smith_Incline_Shoulder_Raise","","Smith Incline Shoulder Raise",4,0,0],["Smith_Machine_One-Arm_Upright_Row","","Smith Machine One-Arm Upright Row",4,3,0],["Standing_Alternating_Dumbbell_Press","","Standing Alternating Dumbbell Press",4,1,0],["Standing_Barbell_Press_Behind_Neck","","Standing Barbell Press Behind Neck",4,0,0],["Standing_Bradford_Press","","Standing Bradford Press",4,0,0],["Standing_Dumbbell_Straight-Arm_Front_Delt_Raise_Above_Head","","Standing Dumbbell Straight-Arm Front Delt Raise Above Head",4,1,0],["Standing_Palm-In_One-Arm_Dumbbell_Press","","Standing Palm-In One-Arm Dumbbell Press",4,1,0],["Standing_Palms-In_Dumbbell_Press","","Standing Palms-In Dumbbell Press",4,1,0],["Straight_Raises_on_Incline_Bench","","Straight Raises on Incline Bench",4,0,0],["Two-Arm_Kettlebell_Clean","","Two-Arm Kettlebell Clean",4,5,0],["Two-Arm_Kettlebell_Jerk","","Two-Arm Kettlebell Jerk",4,5,0],["Two-Arm_Kettlebell_Military_Press","","Two-Arm Kettlebell Military Press",4,5,0],["Drag_Curl","דראג קרל","Drag Curl",5,0,0],["Zottman_Curl","זוטמן קרל","Zottman Curl",5,1,0],["Cable_Preacher_Curl","כיסא כומר בכבל","Cable Preacher Curl",5,2,0],["Machine_Preacher_Curls","כיסא כומר במכונה","Machine Preacher Curls",5,3,0],["One_Arm_Dumbbell_Preacher_Curl","כיסא כומר במשקולת ביד אחת","One Arm Dumbbell Preacher Curl",5,1,0],["Reverse_Cable_Curl","כפיפה הפוכה בכבל","Reverse Cable Curl",5,2,0],["Standing_One-Arm_Cable_Curl","כפיפת מרפק בכבל ביד אחת","Standing One-Arm Cable Curl",5,2,0],["Seated_Dumbbell_Curl","כפיפת מרפקים בישיבה","Seated Dumbbell Curl",5,1,0],["Standing_Biceps_Cable_Curl","כפיפת מרפקים בכבל","Standing Biceps Cable Curl",5,2,0],["High_Cable_Curls","כפיפת מרפקים בכבל עליון","High Cable Curls",5,2,0],["Overhead_Cable_Curl","כפיפת מרפקים בכבלים מעל הראש","Overhead Cable Curl",5,2,0],["Preacher_Curl","כפיפת מרפקים בכיסא כומר","Preacher Curl",5,0,0],["Barbell_Curl","כפיפת מרפקים במוט","Barbell Curl",5,0,0],["EZ-Bar_Curl","כפיפת מרפקים במוט EZ","EZ-Bar Curl",5,7,0],["Close-Grip_EZ_Bar_Curl","כפיפת מרפקים במוט EZ באחיזה צרה","Close-Grip EZ Bar Curl",5,0,0],["Reverse_Barbell_Curl","כפיפת מרפקים במוט באחיזה הפוכה","Reverse Barbell Curl",5,0,0],["Wide-Grip_Standing_Barbell_Curl","כפיפת מרפקים במוט באחיזה רחבה","Wide-Grip Standing Barbell Curl",5,0,0],["Machine_Bicep_Curl","כפיפת מרפקים במכונה","Machine Bicep Curl",5,3,0],["curl","כפיפת מרפקים במשקולות","Dumbbell Bicep Curl",5,1,"Dumbbell_Bicep_Curl"],["hammer","כפיפת מרפקים בפטישים","Hammer Curls",5,1,"Hammer_Curls"],["Dumbbell_Alternate_Bicep_Curl","כפיפת מרפקים לסירוגין","Dumbbell Alternate Bicep Curl",5,1,0],["Incline_Dumbbell_Curl","כפיפת מרפקים על ספסל משופע","Incline Dumbbell Curl",5,1,0],["Concentration_Curls","כפיפת ריכוז","Concentration Curls",5,1,0],["Spider_Curl","ספיידר קרל","Spider Curl",5,7,0],["Cable_Hammer_Curls_-_Rope_Attachment","פטישים בכבל עם חבל","Cable Hammer Curls - Rope Attachment",5,2,0],["Alternate_Hammer_Curl","פטישים לסירוגין","Alternate Hammer Curl",5,1,0],["Cross_Body_Hammer_Curl","פטישים לרוחב הגוף","Cross Body Hammer Curl",5,1,0],["Incline_Hammer_Curls","פטישים על ספסל משופע","Incline Hammer Curls",5,1,0],["Alternate_Incline_Dumbbell_Curl","","Alternate Incline Dumbbell Curl",5,1,0],["Barbell_Curls_Lying_Against_An_Incline","","Barbell Curls Lying Against An Incline",5,0,0],["Close-Grip_EZ-Bar_Curl_with_Band","","Close-Grip EZ-Bar Curl with Band",5,7,0],["Close-Grip_Standing_Barbell_Curl","","Close-Grip Standing Barbell Curl",5,0,0],["Dumbbell_Prone_Incline_Curl","","Dumbbell Prone Incline Curl",5,1,0],["Flexor_Incline_Dumbbell_Curls","","Flexor Incline Dumbbell Curls",5,1,0],["Incline_Inner_Biceps_Curl","","Incline Inner Biceps Curl",5,1,0],["Lying_Cable_Curl","","Lying Cable Curl",5,2,0],["Lying_Close-Grip_Bar_Curl_On_High_Pulley","","Lying Close-Grip Bar Curl On High Pulley",5,2,0],["Lying_High_Bench_Barbell_Curl","","Lying High Bench Barbell Curl",5,0,0],["Lying_Supine_Dumbbell_Curl","","Lying Supine Dumbbell Curl",5,1,0],["Preacher_Hammer_Dumbbell_Curl","","Preacher Hammer Dumbbell Curl",5,1,0],["Reverse_Barbell_Preacher_Curls","","Reverse Barbell Preacher Curls",5,7,0],["Reverse_Plate_Curls","","Reverse Plate Curls",5,11,0],["Seated_Close-Grip_Concentration_Barbell_Curl","","Seated Close-Grip Concentration Barbell Curl",5,0,0],["Seated_Dumbbell_Inner_Biceps_Curl","","Seated Dumbbell Inner Biceps Curl",5,1,0],["Standing_Concentration_Curl","","Standing Concentration Curl",5,1,0],["Standing_Dumbbell_Reverse_Curl","","Standing Dumbbell Reverse Curl",5,1,0],["Standing_Inner-Biceps_Curl","","Standing Inner-Biceps Curl",5,1,0],["Standing_One-Arm_Dumbbell_Curl_Over_Incline_Bench","","Standing One-Arm Dumbbell Curl Over Incline Bench",5,1,0],["Two-Arm_Dumbbell_Preacher_Curl","","Two-Arm Dumbbell Preacher Curl",5,1,0],["Zottman_Preacher_Curl","","Zottman Preacher Curl",5,1,0],["Close-Grip_Barbell_Bench_Press","לחיצה צרה במוט","Close-Grip Barbell Bench Press",6,0,0],["Close-Grip_Dumbbell_Press","לחיצה צרה במשקולות","Close-Grip Dumbbell Press",6,1,0],["Smith_Machine_Close-Grip_Bench_Press","לחיצה צרה בסמית׳","Smith Machine Close-Grip Bench Press",6,3,0],["JM_Press","לחיצת JM","JM Press",6,0,0],["Bench_Press_-_Powerlifting","לחיצת חזה (פאוורליפטינג)","Bench Press - Powerlifting",6,0,0],["Dip_Machine","מקבילים במכונה","Dip Machine",6,3,0],["Dips_-_Triceps_Version","מקבילים ליד אחורית","Dips - Triceps Version",6,4,0],["Bench_Dips","מקבילים על ספסל","Bench Dips",6,4,0],["Weighted_Bench_Dip","מקבילים על ספסל עם משקל","Weighted Bench Dip",6,11,0],["Lying_Triceps_Press","סקאל קראשר במוט","Lying Triceps Press",6,7,0],["EZ-Bar_Skullcrusher","סקאל קראשר במוט EZ","EZ-Bar Skullcrusher",6,7,0],["Lying_Dumbbell_Tricep_Extension","סקאל קראשר במשקולות","Lying Dumbbell Tricep Extension",6,1,0],["Standing_Overhead_Barbell_Triceps_Extension","פשיטה מעל הראש במוט","Standing Overhead Barbell Triceps Extension",6,0,0],["Triceps_Overhead_Extension_with_Rope","פשיטה מעל הראש עם חבל","Triceps Overhead Extension with Rope",6,2,0],["Cable_One_Arm_Tricep_Extension","פשיטת מרפק בכבל ביד אחת","Cable One Arm Tricep Extension",6,2,0],["Standing_One-Arm_Dumbbell_Triceps_Extension","פשיטת מרפק מעל הראש ביד אחת","Standing One-Arm Dumbbell Triceps Extension",6,1,0],["Seated_Triceps_Press","פשיטת מרפקים בישיבה במשקולת","Seated Triceps Press",6,1,0],["Reverse_Grip_Triceps_Pushdown","פשיטת מרפקים בכבל באחיזה הפוכה","Reverse Grip Triceps Pushdown",6,2,0],["Kneeling_Cable_Triceps_Extension","פשיטת מרפקים בכבל בכריעה","Kneeling Cable Triceps Extension",6,2,0],["Triceps_Pushdown_-_Rope_Attachment","פשיטת מרפקים בכבל עם חבל","Triceps Pushdown - Rope Attachment",6,2,0],["Triceps_Pushdown_-_V-Bar_Attachment","פשיטת מרפקים בכבל עם ידית V","Triceps Pushdown - V-Bar Attachment",6,2,0],["pushdown","פשיטת מרפקים בכבל קרוס","Triceps Pushdown",6,2,"Triceps_Pushdown"],["Low_Cable_Triceps_Extension","פשיטת מרפקים בכבל תחתון","Low Cable Triceps Extension",6,2,0],["Machine_Triceps_Extension","פשיטת מרפקים במכונה","Machine Triceps Extension",6,3,0],["ohext","פשיטת מרפקים במשקולת","Standing Dumbbell Triceps Extension",6,1,"Standing_Dumbbell_Triceps_Extension"],["Cable_Rope_Overhead_Triceps_Extension","פשיטת מרפקים מעל הראש בכבל","Cable Rope Overhead Triceps Extension",6,2,0],["Tricep_Dumbbell_Kickback","קיקבק במשקולת","Tricep Dumbbell Kickback",6,1,0],["Push-Ups_-_Close_Triceps_Position","שכיבות סמיכה צרות","Push-Ups - Close Triceps Position",6,4,0],["Band_Skull_Crusher","","Band Skull Crusher",6,6,0],["Bench_Press_with_Chains","","Bench Press with Chains",6,0,0],["Board_Press","","Board Press",6,0,0],["Body_Tricep_Press","","Body Tricep Press",6,4,0],["Body-Up","","Body-Up",6,4,0],["Cable_Incline_Triceps_Extension","","Cable Incline Triceps Extension",6,2,0],["Cable_Lying_Triceps_Extension","","Cable Lying Triceps Extension",6,2,0],["Chain_Handle_Extension","","Chain Handle Extension",6,11,0],["Close-Grip_EZ-Bar_Press","","Close-Grip EZ-Bar Press",6,7,0],["Close-Grip_Push-Up_off_of_a_Dumbbell","","Close-Grip Push-Up off of a Dumbbell",6,4,0],["Decline_Close-Grip_Bench_To_Skull_Crusher","","Decline Close-Grip Bench To Skull Crusher",6,0,0],["Decline_Dumbbell_Triceps_Extension","","Decline Dumbbell Triceps Extension",6,1,0],["Decline_EZ_Bar_Triceps_Extension","","Decline EZ Bar Triceps Extension",6,0,0],["Dumbbell_Floor_Press","","Dumbbell Floor Press",6,1,0],["Dumbbell_One-Arm_Triceps_Extension","","Dumbbell One-Arm Triceps Extension",6,1,0],["Dumbbell_Tricep_Extension_-Pronated_Grip","","Dumbbell Tricep Extension -Pronated Grip",6,1,0],["Floor_Press","","Floor Press",6,0,0],["Floor_Press_with_Chains","","Floor Press with Chains",6,0,0],["Incline_Barbell_Triceps_Extension","","Incline Barbell Triceps Extension",6,0,0],["Incline_Push-Up_Close-Grip","","Incline Push-Up Close-Grip",6,4,0],["Kettlebell_Overhead_Triceps_Extension","","Kettlebell Overhead Triceps Extension",6,5,0],["Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head","","Lying Close-Grip Barbell Triceps Extension Behind The Head",6,0,0],["Lying_Close-Grip_Barbell_Triceps_Press_To_Chin","","Lying Close-Grip Barbell Triceps Press To Chin",6,7,0],["One_Arm_Floor_Press","","One Arm Floor Press",6,0,0],["One_Arm_Pronated_Dumbbell_Triceps_Extension","","One Arm Pronated Dumbbell Triceps Extension",6,1,0],["One_Arm_Supinated_Dumbbell_Triceps_Extension","","One Arm Supinated Dumbbell Triceps Extension",6,1,0],["Parallel_Bar_Dip","","Parallel Bar Dip",6,11,0],["Pin_Presses","","Pin Presses",6,0,0],["Reverse_Band_Bench_Press","","Reverse Band Bench Press",6,0,0],["Reverse_Triceps_Bench_Press","","Reverse Triceps Bench Press",6,0,0],["Ring_Dips","","Ring Dips",6,11,0],["Seated_Bent-Over_One-Arm_Dumbbell_Triceps_Extension","","Seated Bent-Over One-Arm Dumbbell Triceps Extension",6,1,0],["Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension","","Seated Bent-Over Two-Arm Dumbbell Triceps Extension",6,1,0],["Sled_Overhead_Triceps_Extension","","Sled Overhead Triceps Extension",6,11,0],["Speed_Band_Overhead_Triceps","","Speed Band Overhead Triceps",6,6,0],["Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension","","Standing Bent-Over One-Arm Dumbbell Triceps Extension",6,1,0],["Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension","","Standing Bent-Over Two-Arm Dumbbell Triceps Extension",6,1,0],["Standing_Low-Pulley_One-Arm_Triceps_Extension","","Standing Low-Pulley One-Arm Triceps Extension",6,2,0],["Standing_Towel_Triceps_Extension","","Standing Towel Triceps Extension",6,4,0],["Tate_Press","","Tate Press",6,1,0],["Plate_Pinch","אחיזת צלחות","Plate Pinch",7,11,0],["Wrist_Roller","גלגלת שורש כף יד","Wrist Roller",7,11,0],["Palms-Up_Barbell_Wrist_Curl_Over_A_Bench","כפיפת שורש כף יד במוט","Palms-Up Barbell Wrist Curl Over A Bench",7,0,0],["Seated_Dumbbell_Palms-Up_Wrist_Curl","כפיפת שורש כף יד במשקולות","Seated Dumbbell Palms-Up Wrist Curl",7,1,0],["Seated_Dumbbell_Palms-Down_Wrist_Curl","פשיטת שורש כף יד במשקולות","Seated Dumbbell Palms-Down Wrist Curl",7,1,0],["Bottoms-Up_Clean_From_The_Hang_Position","","Bottoms-Up Clean From The Hang Position",7,5,0],["Cable_Wrist_Curl","","Cable Wrist Curl",7,2,0],["Dumbbell_Lying_Pronation","","Dumbbell Lying Pronation",7,1,0],["Dumbbell_Lying_Supination","","Dumbbell Lying Supination",7,1,0],["Finger_Curls","","Finger Curls",7,0,0],["Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench","","Palms-Down Dumbbell Wrist Curl Over A Bench",7,1,0],["Palms-Down_Wrist_Curl_Over_A_Bench","","Palms-Down Wrist Curl Over A Bench",7,0,0],["Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench","","Palms-Up Dumbbell Wrist Curl Over A Bench",7,1,0],["Seated_One-Arm_Dumbbell_Palms-Down_Wrist_Curl","","Seated One-Arm Dumbbell Palms-Down Wrist Curl",7,1,0],["Seated_One-Arm_Dumbbell_Palms-Up_Wrist_Curl","","Seated One-Arm Dumbbell Palms-Up Wrist Curl",7,1,0],["Seated_Palm-Up_Barbell_Wrist_Curl","","Seated Palm-Up Barbell Wrist Curl",7,0,0],["Seated_Palms-Down_Barbell_Wrist_Curl","","Seated Palms-Down Barbell Wrist Curl",7,0,0],["Seated_Two-Arm_Palms-Up_Low-Pulley_Wrist_Curl","","Seated Two-Arm Palms-Up Low-Pulley Wrist Curl",7,2,0],["Standing_Olympic_Plate_Hand_Squeeze","","Standing Olympic Plate Hand Squeeze",7,11,0],["Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl","","Standing Palms-Up Barbell Behind The Back Wrist Curl",7,0,0],["Wrist_Rotations_with_Straight_Bar","","Wrist Rotations with Straight Bar",7,0,0],["Goblet_Squat","גובלט סקוואט","Goblet Squat",8,5,0],["Trap_Bar_Deadlift","דדליפט במוט משושה","Trap Bar Deadlift",8,11,0],["Hack_Squat","האק סקוואט","Hack Squat",8,3,0],["Barbell_Hack_Squat","האק סקוואט במוט","Barbell Hack Squat",8,0,0],["Narrow_Stance_Hack_Squats","האק סקוואט בעמידה צרה","Narrow Stance Hack Squats",8,3,0],["Zercher_Squats","זרכר סקוואט","Zercher Squats",8,0,0],["Bodyweight_Walking_Lunge","לאנג׳ים בהליכה","Bodyweight Walking Lunge",8,11,0],["Barbell_Walking_Lunge","לאנג׳ים בהליכה במוט","Barbell Walking Lunge",8,0,0],["Barbell_Lunge","לאנג׳ים במוט","Barbell Lunge",8,0,0],["Dumbbell_Lunges","לאנג׳ים במשקולות","Dumbbell Lunges",8,1,0],["Dumbbell_Rear_Lunge","לאנג׳ים לאחור במשקולות","Dumbbell Rear Lunge",8,1,0],["legpress","לחיצת רגליים במכונה","Leg Press",8,3,"Leg_Press"],["Smith_Machine_Leg_Press","לחיצת רגליים בסמית׳","Smith Machine Leg Press",8,3,0],["Narrow_Stance_Leg_Press","לחיצת רגליים בעמידה צרה","Narrow Stance Leg Press",8,3,0],["Cable_Hip_Adduction","מקרבי ירך בכבל","Cable Hip Adduction",8,2,0],["Weighted_Sissy_Squat","סיסי סקוואט","Weighted Sissy Squat",8,0,0],["Split_Squat_with_Dumbbells","ספליט סקוואט במשקולות","Split Squat with Dumbbells",8,1,0],["One_Leg_Barbell_Squat","סקוואט בולגרי במוט","One Leg Barbell Squat",8,0,0],["Smith_Single-Leg_Split_Squat","סקוואט בולגרי בסמית׳","Smith Single-Leg Split Squat",8,3,0],["Barbell_Squat","סקוואט במוט","Barbell Squat",8,0,0],["Lying_Machine_Squat","סקוואט במכונה בשכיבה","Lying Machine Squat",8,3,0],["Dumbbell_Squat","סקוואט במשקולות","Dumbbell Squat",8,1,0],["Bodyweight_Squat","סקוואט במשקל גוף","Bodyweight Squat",8,4,0],["Smith_Machine_Squat","סקוואט בסמית׳","Smith Machine Squat",8,3,0],["Wide_Stance_Barbell_Squat","סקוואט בעמידה רחבה","Wide Stance Barbell Squat",8,0,0],["Box_Squat","סקוואט לקופסה","Box Squat",8,0,0],["Barbell_Full_Squat","סקוואט מלא במוט","Barbell Full Squat",8,0,0],["Plie_Dumbbell_Squat","סקוואט פליאה במשקולת","Plie Dumbbell Squat",8,1,0],["Front_Barbell_Squat","סקוואט קדמי","Front Barbell Squat",8,0,0],["Barbell_Step_Ups","עליות על ספסל במוט","Barbell Step Ups",8,0,0],["Dumbbell_Step_Ups","עליות על ספסל במשקולות","Dumbbell Step Ups",8,1,0],["Single-Leg_Leg_Extension","פשיטת ברך ברגל אחת","Single-Leg Leg Extension",8,3,0],["legext","פשיטת ברכיים במכונה","Leg Extensions",8,3,"Leg_Extensions"],["Barbell_Side_Split_Squat","","Barbell Side Split Squat",8,0,0],["Barbell_Squat_To_A_Bench","","Barbell Squat To A Bench",8,0,0],["Box_Squat_with_Bands","","Box Squat with Bands",8,0,0],["Box_Squat_with_Chains","","Box Squat with Chains",8,0,0],["Cable_Deadlifts","","Cable Deadlifts",8,2,0],["Chair_Squat","","Chair Squat",8,3,0],["Dumbbell_Squat_To_A_Bench","","Dumbbell Squat To A Bench",8,1,0],["Elevated_Back_Lunge","","Elevated Back Lunge",8,0,0],["Freehand_Jump_Squat","","Freehand Jump Squat",8,4,0],["Front_Barbell_Squat_To_A_Bench","","Front Barbell Squat To A Bench",8,0,0],["Front_Squat_Clean_Grip","","Front Squat (Clean Grip)",8,0,0],["Front_Squats_With_Two_Kettlebells","","Front Squats With Two Kettlebells",8,5,0],["Hip_Flexion_with_Band","","Hip Flexion with Band",8,6,0],["Jefferson_Squats","","Jefferson Squats",8,0,0],["Kettlebell_Pistol_Squat","","Kettlebell Pistol Squat",8,5,0],["Leverage_Deadlift","","Leverage Deadlift",8,3,0],["Lunge_Sprint","","Lunge Sprint",8,3,0],["Narrow_Stance_Squats","","Narrow Stance Squats",8,0,0],["One-Arm_Overhead_Kettlebell_Squats","","One-Arm Overhead Kettlebell Squats",8,5,0],["One-Arm_Side_Deadlift","","One-Arm Side Deadlift",8,0,0],["Reverse_Band_Box_Squat","","Reverse Band Box Squat",8,0,0],["Reverse_Band_Power_Squat","","Reverse Band Power Squat",8,0,0],["Single-Leg_High_Box_Squat","","Single-Leg High Box Squat",8,11,0],["Smith_Machine_Pistol_Squat","","Smith Machine Pistol Squat",8,3,0],["Speed_Box_Squat","","Speed Box Squat",8,0,0],["Speed_Squats","","Speed Squats",8,0,0],["Squat_Jerk","","Squat Jerk",8,0,0],["Squat_with_Bands","","Squat with Bands",8,0,0],["Squat_with_Chains","","Squat with Chains",8,0,0],["Squat_with_Plate_Movers","","Squat with Plate Movers",8,0,0],["Squats_-_With_Bands","","Squats - With Bands",8,6,0],["Suspended_Split_Squat","","Suspended Split Squat",8,11,0],["Weighted_Jump_Squat","","Weighted Jump Squat",8,0,0],["Weighted_Squat","","Weighted Squat",8,11,0],["Good_Morning","גוד מורנינג","Good Morning",9,0,0],["Glute_Ham_Raise","גלוט האם רייז","Glute Ham Raise",9,3,0],["Kettlebell_One-Legged_Deadlift","דדליפט ברגל אחת","Kettlebell One-Legged Deadlift",9,5,0],["Stiff-Legged_Barbell_Deadlift","דדליפט ברגליים ישרות","Stiff-Legged Barbell Deadlift",9,0,0],["Stiff-Legged_Dumbbell_Deadlift","דדליפט ברגליים ישרות במשקולות","Stiff-Legged Dumbbell Deadlift",9,1,0],["Smith_Machine_Stiff-Legged_Deadlift","דדליפט ברגליים ישרות בסמית׳","Smith Machine Stiff-Legged Deadlift",9,3,0],["Sumo_Deadlift","דדליפט סומו","Sumo Deadlift",9,0,0],["Romanian_Deadlift","דדליפט רומני","Romanian Deadlift",9,0,0],["Standing_Leg_Curl","כפיפת ברך בעמידה","Standing Leg Curl",9,3,0],["legcurl","כפיפת ברכיים במכונה","Seated Leg Curl",9,3,"Seated_Leg_Curl"],["Lying_Leg_Curls","כפיפת ברכיים בשכיבה","Lying Leg Curls",9,3,0],["One-Arm_Kettlebell_Swings","סווינג קטלבל ביד אחת","One-Arm Kettlebell Swings",9,5,0],["Alternating_Hang_Clean","","Alternating Hang Clean",9,5,0],["Ball_Leg_Curl","","Ball Leg Curl",9,9,0],["Band_Good_Morning","","Band Good Morning",9,6,0],["Band_Good_Morning_Pull_Through","","Band Good Morning (Pull Through)",9,6,0],["Double_Kettlebell_Alternating_Hang_Clean","","Double Kettlebell Alternating Hang Clean",9,5,0],["Dumbbell_Clean","","Dumbbell Clean",9,1,0],["Floor_Glute-Ham_Raise","","Floor Glute-Ham Raise",9,11,0],["Good_Morning_off_Pins","","Good Morning off Pins",9,0,0],["Hanging_Bar_Good_Morning","","Hanging Bar Good Morning",9,0,0],["Kettlebell_Dead_Clean","","Kettlebell Dead Clean",9,5,0],["Kettlebell_Hang_Clean","","Kettlebell Hang Clean",9,5,0],["Lunge_Pass_Through","","Lunge Pass Through",9,5,0],["Natural_Glute_Ham_Raise","","Natural Glute Ham Raise",9,4,0],["One-Arm_Kettlebell_Clean","","One-Arm Kettlebell Clean",9,5,0],["One-Arm_Open_Palm_Kettlebell_Clean","","One-Arm Open Palm Kettlebell Clean",9,5,0],["Open_Palm_Kettlebell_Clean","","Open Palm Kettlebell Clean",9,5,0],["Platform_Hamstring_Slides","","Platform Hamstring Slides",9,11,0],["Power_Clean","","Power Clean",9,0,0],["Prone_Manual_Hamstring","","Prone Manual Hamstring",9,11,0],["Reverse_Band_Sumo_Deadlift","","Reverse Band Sumo Deadlift",9,0,0],["Reverse_Hyperextension","","Reverse Hyperextension",9,3,0],["Seated_Band_Hamstring_Curl","","Seated Band Hamstring Curl",9,11,0],["Smith_Machine_Hang_Power_Clean","","Smith Machine Hang Power Clean",9,3,0],["Snatch_Pull","","Snatch Pull",9,0,0],["Sumo_Deadlift_with_Bands","","Sumo Deadlift with Bands",9,0,0],["Sumo_Deadlift_with_Chains","","Sumo Deadlift with Chains",9,0,0],["Glute_Kickback","בעיטה לאחור","Glute Kickback",10,4,0],["One-Legged_Cable_Kickback","בעיטה לאחור בכבל","One-Legged Cable Kickback",10,2,0],["Butt_Lift_Bridge","גשר ישבן","Butt Lift (Bridge)",10,4,0],["Barbell_Glute_Bridge","גשר ישבן במוט","Barbell Glute Bridge",10,0,0],["Single_Leg_Glute_Bridge","גשר ישבן ברגל אחת","Single Leg Glute Bridge",10,4,0],["Barbell_Hip_Thrust","היפ טראסט","Barbell Hip Thrust",10,0,0],["Pull_Through","פול ת׳רו בכבל","Pull Through",10,2,0],["Downward_Facing_Balance","","Downward Facing Balance",10,9,0],["Flutter_Kicks","","Flutter Kicks",10,4,0],["Hip_Extension_with_Bands","","Hip Extension with Bands",10,6,0],["Hip_Lift_with_Band","","Hip Lift with Band",10,6,0],["Kneeling_Squat","","Kneeling Squat",10,0,0],["Leg_Lift","","Leg Lift",10,4,0],["Physioball_Hip_Bridge","","Physioball Hip Bridge",10,9,0],["Step-up_with_Knee_Raise","","Step-up with Knee Raise",10,4,0],["Dumbbell_Seated_One-Leg_Calf_Raise","תאום ברגל אחת בישיבה","Dumbbell Seated One-Leg Calf Raise",11,1,0],["Donkey_Calf_Raises","תאומי חמור","Donkey Calf Raises",11,11,0],["calves","תאומים","Standing Calf Raises",11,3,"Standing_Calf_Raises"],["Seated_Calf_Raise","תאומים בישיבה","Seated Calf Raise",11,3,0],["Barbell_Seated_Calf_Raise","תאומים בישיבה עם מוט","Barbell Seated Calf Raise",11,0,0],["Standing_Barbell_Calf_Raise","תאומים במוט","Standing Barbell Calf Raise",11,0,0],["Calf_Press","תאומים במכונה","Calf Press",11,3,0],["Calf_Press_On_The_Leg_Press_Machine","תאומים במכונת לחיצת רגליים","Calf Press On The Leg Press Machine",11,3,0],["Standing_Dumbbell_Calf_Raise","תאומים במשקולות","Standing Dumbbell Calf Raise",11,1,0],["Smith_Machine_Calf_Raise","תאומים בסמית׳","Smith Machine Calf Raise",11,3,0],["Balance_Board","","Balance Board",11,11,0],["Calf_Raise_On_A_Dumbbell","","Calf Raise On A Dumbbell",11,1,0],["Calf_Raises_-_With_Bands","","Calf Raises - With Bands",11,6,0],["Rocking_Standing_Calf_Raise","","Rocking Standing Calf Raise",11,0,0],["Smith_Machine_Reverse_Calf_Raises","","Smith Machine Reverse Calf Raises",11,3,0],["Thigh_Adductor","מקרבי ירך במכונה","Thigh Adductor",12,3,0],["Band_Hip_Adductions","","Band Hip Adductions",12,6,0],["Monster_Walk","הליכת מפלצת בגומייה","Monster Walk",13,6,0],["Thigh_Abductor","מרחיקי ירך במכונה","Thigh Abductor",13,3,0],["Air_Bike","אופניים באוויר","Air Bike",14,4,0],["Ab_Roller","גלגלת בטן","Ab Roller",14,11,0],["Dead_Bug","דד באג","Dead Bug",14,4,0],["Knee_Hip_Raise_On_Parallel_Bars","הרמת ברכיים במתקן","Knee/Hip Raise On Parallel Bars",14,11,0],["Hanging_Leg_Raise","הרמת רגליים בתלייה","Hanging Leg Raise",14,4,0],["Flat_Bench_Lying_Leg_Raise","הרמת רגליים על ספסל","Flat Bench Lying Leg Raise",14,4,0],["Standing_Cable_Wood_Chop","חוטב עצים בכבל","Standing Cable Wood Chop",14,2,0],["Russian_Twist","טוויסט רוסי","Russian Twist",14,4,0],["Dumbbell_Side_Bend","כפיפה צידית במשקולת","Dumbbell Side Bend",14,1,0],["Crunches","כפיפות בטן","Crunches",14,4,0],["Oblique_Crunches","כפיפות בטן אלכסוניות","Oblique Crunches",14,4,0],["Cable_Crunch","כפיפות בטן בכבל","Cable Crunch",14,2,0],["Ab_Crunch_Machine","כפיפות בטן במכונה","Ab Crunch Machine",14,3,0],["Decline_Crunch","כפיפות בטן בשיפוע","Decline Crunch",14,4,0],["Reverse_Crunch","כפיפות בטן הפוכות","Reverse Crunch",14,4,0],["Cross-Body_Crunch","כפיפות בטן לרוחב","Cross-Body Crunch",14,4,0],["Exercise_Ball_Crunch","כפיפות בטן על כדור","Exercise Ball Crunch",14,9,0],["Weighted_Crunches","כפיפות בטן עם משקל","Weighted Crunches",14,8,0],["Pallof_Press","לחיצת פאלוף","Pallof Press",14,2,0],["Sit-Up","סיט אפ","Sit-Up",14,4,0],["Jackknife_Sit-Up","סכין מתקפלת","Jackknife Sit-Up",14,4,0],["Plank","פלאנק","Plank",14,4,0],["Side_Bridge","פלאנק צידי","Side Bridge",14,4,0],["Barbell_Ab_Rollout_-_On_Knees","רולאאוט במוט על הברכיים","Barbell Ab Rollout - On Knees",14,0,0],["3_4_Sit-Up","","3/4 Sit-Up",14,4,0],["Advanced_Kettlebell_Windmill","","Advanced Kettlebell Windmill",14,5,0],["Alternate_Heel_Touchers","","Alternate Heel Touchers",14,4,0],["Barbell_Ab_Rollout","","Barbell Ab Rollout",14,0,0],["Barbell_Rollout_from_Bench","","Barbell Rollout from Bench",14,0,0],["Barbell_Side_Bend","","Barbell Side Bend",14,0,0],["Bent_Press","","Bent Press",14,5,0],["Bent-Knee_Hip_Raise","","Bent-Knee Hip Raise",14,4,0],["Bosu_Ball_Cable_Crunch_With_Side_Bends","","Bosu Ball Cable Crunch With Side Bends",14,2,0],["Bottoms_Up","","Bottoms Up",14,4,0],["Butt-Ups","","Butt-Ups",14,4,0],["Cable_Judo_Flip","","Cable Judo Flip",14,2,0],["Cable_Reverse_Crunch","","Cable Reverse Crunch",14,2,0],["Cable_Russian_Twists","","Cable Russian Twists",14,2,0],["Cable_Seated_Crunch","","Cable Seated Crunch",14,2,0],["Cocoons","","Cocoons",14,4,0],["Crunch_-_Hands_Overhead","","Crunch - Hands Overhead",14,4,0],["Crunch_-_Legs_On_Exercise_Ball","","Crunch - Legs On Exercise Ball",14,4,0],["Decline_Oblique_Crunch","","Decline Oblique Crunch",14,4,0],["Decline_Reverse_Crunch","","Decline Reverse Crunch",14,4,0],["Double_Kettlebell_Windmill","","Double Kettlebell Windmill",14,5,0],["Elbow_to_Knee","","Elbow to Knee",14,4,0],["Exercise_Ball_Pull-In","","Exercise Ball Pull-In",14,9,0],["Flat_Bench_Leg_Pull-In","","Flat Bench Leg Pull-In",14,4,0],["Frog_Sit-Ups","","Frog Sit-Ups",14,4,0],["Gorilla_Chin_Crunch","","Gorilla Chin/Crunch",14,4,0],["Hanging_Pike","","Hanging Pike",14,4,0],["Janda_Sit-Up","","Janda Sit-Up",14,4,0],["Kettlebell_Figure_8","","Kettlebell Figure 8",14,5,0],["Kettlebell_Pass_Between_The_Legs","","Kettlebell Pass Between The Legs",14,5,0],["Kettlebell_Windmill","","Kettlebell Windmill",14,5,0],["Kneeling_Cable_Crunch_With_Alternating_Oblique_Twists","","Kneeling Cable Crunch With Alternating Oblique Twists",14,2,0],["Landmine_180s","","Landmine 180's",14,0,0],["Leg_Pull-In","","Leg Pull-In",14,4,0],["Oblique_Crunches_-_On_The_Floor","","Oblique Crunches - On The Floor",14,4,0],["One-Arm_High-Pulley_Cable_Side_Bends","","One-Arm High-Pulley Cable Side Bends",14,2,0],["One-Arm_Medicine_Ball_Slam","","One-Arm Medicine Ball Slam",14,8,0],["Otis-Up","","Otis-Up",14,11,0],["Pallof_Press_With_Rotation","","Pallof Press With Rotation",14,2,0],["Plate_Twist","","Plate Twist",14,11,0],["Press_Sit-Up","","Press Sit-Up",14,0,0],["Rope_Crunch","","Rope Crunch",14,2,0],["Seated_Barbell_Twist","","Seated Barbell Twist",14,0,0],["Seated_Flat_Bench_Leg_Pull-In","","Seated Flat Bench Leg Pull-In",14,4,0],["Seated_Leg_Tucks","","Seated Leg Tucks",14,4,0],["Side_Jackknife","","Side Jackknife",14,4,0],["Smith_Machine_Hip_Raise","","Smith Machine Hip Raise",14,3,0],["Spell_Caster","","Spell Caster",14,1,0],["Spider_Crawl","","Spider Crawl",14,4,0],["Standing_Cable_Lift","","Standing Cable Lift",14,2,0],["Standing_Rope_Crunch","","Standing Rope Crunch",14,2,0],["Suspended_Fallout","","Suspended Fallout",14,11,0],["Suspended_Reverse_Crunch","","Suspended Reverse Crunch",14,11,0],["Tuck_Crunch","","Tuck Crunch",14,4,0],["Weighted_Ball_Side_Bend","","Weighted Ball Side Bend",14,9,0],["Weighted_Sit-Ups_-_With_Bands","","Weighted Sit-Ups - With Bands",14,11,0],["Wind_Sprints","","Wind Sprints",14,4,0],["Isometric_Neck_Exercise_-_Front_And_Back","","Isometric Neck Exercise - Front And Back",15,4,0],["Isometric_Neck_Exercise_-_Sides","","Isometric Neck Exercise - Sides",15,4,0],["Lying_Face_Down_Plate_Neck_Resistance","","Lying Face Down Plate Neck Resistance",15,11,0],["Lying_Face_Up_Plate_Neck_Resistance","","Lying Face Up Plate Neck Resistance",15,11,0],["Seated_Head_Harness_Neck_Resistance","","Seated Head Harness Neck Resistance",15,11,0]];
+const LOCAL = new Set(["Butterfly", "Dumbbell_Bench_Press", "Dumbbell_Bicep_Curl", "Dumbbell_Shoulder_Press", "Hammer_Curls", "Hyperextensions_Back_Extensions", "Incline_Dumbbell_Press", "Leg_Extensions", "Leg_Press", "Leverage_Iso_Row", "Reverse_Machine_Flyes", "Seated_Leg_Curl", "Side_Lateral_Raise", "Standing_Calf_Raises", "Standing_Dumbbell_Triceps_Extension", "Straight-Arm_Dumbbell_Pullover", "Triceps_Pushdown", "Wide-Grip_Lat_Pulldown"]);  // pictures that ship in img/; the rest load from free-exercise-db and are cached
+const MUSCLES = ['חזה', 'גב', 'גב תחתון', 'טרפז', 'כתפיים', 'יד קדמית', 'יד אחורית', 'אמות', 'ארבע ראשי', 'ירך אחורית', 'ישבן', 'תאומים', 'מקרבי ירך', 'מרחיקי ירך', 'בטן', 'צוואר'];
+// Broad areas for the search filter, and which area each muscle belongs to
+const AREAS = ['חזה', 'גב', 'כתפיים', 'יד קדמית', 'יד אחורית', 'רגליים', 'בטן', 'אמות'];
+const AREA_OF = [0, 1, 1, 1, 2, 3, 4, 7, 5, 5, 5, 5, 5, 5, 6, 7];
+const EQUIP = ['מוט', 'משקולות', 'כבל', 'מכונה', 'משקל גוף', 'קטלבל', 'גומייה', 'מוט EZ', 'כדור כוח', 'כדור פיזיו', 'גליל', ''];
+const IMG = 'img/', REMOTE = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/';
+const EX = {};
+LIB.forEach(([id, he, en, m, q, p]) => { EX[id] = { he, en, m, q, p }; });
+// Picture n (0 = start, 1 = end) of an exercise, or null for exercises the viewer made up
+function imgSrc(id, n) {
+  const e = EX[id]; if (!e || e.custom) return null;
+  const name = e.p || id;
+  return LOCAL.has(name) ? `${IMG}${name}_${n}.jpg` : `${REMOTE}${encodeURIComponent(name)}/${n}.jpg`;
+}
+const areaOfEx = id => { const e = EX[id]; return e && e.m >= 0 ? AREA_OF[e.m] : -1; };
+// Area index for a group name like "רגליים" or "כתף אחורית" (−1 when the name is not a muscle)
+function areaOfName(name) {
+  const n = String(name || '');
+  let i = AREAS.indexOf(n); if (i >= 0) return i;
+  i = MUSCLES.findIndex(m => n.includes(m)); if (i >= 0) return AREA_OF[i];
+  if (/כתף/.test(n)) return 2;
+  if (/ישבן|תאומ|ירך/.test(n)) return 5;
+  return -1;
+}
 
-// ---------- Program (from the A/B card: 4×/week, 60 min, warmup 5 min, 2 sets × 8-12, 90″ rest, 50-70%) ----------
-const IMG = 'img/';
-const EX = {
-  legpress:  { he: 'לחיצת רגליים במכונה', en: 'Leg Press', img: 'Leg_Press' },
-  legext:    { he: 'פשיטת ברכיים במכונה', en: 'Leg Extension', img: 'Leg_Extensions' },
-  legcurl:   { he: 'כפיפת ברכיים במכונה', en: 'Leg Curl', img: 'Seated_Leg_Curl' },
-  calves:    { he: 'תאומים', en: 'Calf Raise', img: 'Standing_Calf_Raises' },
-  dbbench:   { he: 'לחיצת חזה במשקולות', en: 'Dumbbell Bench Press', img: 'Dumbbell_Bench_Press' },
-  incdb:     { he: 'לחיצת חזה בשיפוע במשקולות', en: 'Incline Dumbbell Press', img: 'Incline_Dumbbell_Press' },
-  pecfly:    { he: 'פרפר חזה במכונה', en: 'Pec Deck / Butterfly', img: 'Butterfly' },
-  shpress:   { he: 'לחיצת כתפיים במשקולות', en: 'Dumbbell Shoulder Press', img: 'Dumbbell_Shoulder_Press' },
-  lateral:   { he: 'הרחקת כתפיים במשקולות', en: 'Lateral Raise', img: 'Side_Lateral_Raise' },
-  pushdown:  { he: 'פשיטת מרפקים בכבל קרוס', en: 'Cable Triceps Pushdown', img: 'Triceps_Pushdown' },
-  ohext:     { he: 'פשיטת מרפקים במשקולת', en: 'Overhead Dumbbell Extension', img: 'Standing_Dumbbell_Triceps_Extension' },
-  latpull:   { he: 'פולי עליון באחיזה רחבה', en: 'Wide-Grip Lat Pulldown', img: 'Wide-Grip_Lat_Pulldown' },
-  row:       { he: 'חתירה במכונה', en: 'Machine Row', img: 'Leverage_Iso_Row' },
-  pullover:  { he: 'פול אובר במשקולת', en: 'Dumbbell Pullover', img: 'Straight-Arm_Dumbbell_Pullover' },
-  lowback:   { he: 'גב תחתון במשקולת', en: 'Back Extension', img: 'Hyperextensions_Back_Extensions' },
-  reardelt:  { he: 'כתף אחורית במכונת פרפר', en: 'Reverse Pec Deck', img: 'Reverse_Machine_Flyes' },
-  curl:      { he: 'כפיפת מרפקים במשקולות', en: 'Dumbbell Biceps Curl', img: 'Dumbbell_Bicep_Curl' },
-  hammer:    { he: 'כפיפת מרפקים בפטישים', en: 'Hammer Curl', img: 'Hammer_Curls' },
-};
-const PLAN = {
-  A: [
-    ['רגליים', ['legpress', 'legext', 'legcurl', 'calves']],
-    ['חזה', ['dbbench', 'incdb', 'pecfly']],
-    ['יד אחורית', ['pushdown', 'ohext']],
-  ],
-  B: [
-    ['גב', ['latpull', 'row', 'pullover', 'lowback']],
-    ['כתפיים', ['shpress', 'lateral', 'reardelt']],
-    ['יד קדמית', ['curl', 'hammer']],
-  ],
-};
-// Exercises the viewer added live in settings.custom ({ he, day, group }) and are mirrored into EX
-const customIn = (day, group) => Object.keys(state.settings.custom || {}).filter(id => state.settings.custom[id].day === day && state.settings.custom[id].group === group);
+// Exercises the viewer made up live in settings.custom ({ he, m }) and are mirrored into EX
 function syncCustom() {
   Object.keys(EX).forEach(id => { if (EX[id].custom) delete EX[id]; });
-  Object.entries(state.settings.custom || {}).forEach(([id, c]) => { EX[id] = { he: c.he || 'תרגיל חדש', en: '', img: null, custom: true }; });
+  Object.entries(state.settings.custom || {}).forEach(([id, c]) => { EX[id] = { he: c.he || 'תרגיל חדש', en: '', m: c.m ?? -1, q: 11, custom: true }; });
 }
-const allIn = (day, group, ids) => [...ids, ...customIn(day, group)];
-// The day's muscle groups in the order the viewer set in settings.order[day] (group names); groups not listed keep the program's order
-function groups(day) {
-  const ord = (state.settings.order || {})[day] || [], pos = g => { const i = ord.indexOf(g); return i < 0 ? 1e3 : i; };
-  return PLAN[day].map((x, i) => [x, i]).sort((a, b) => pos(a[0][0]) - pos(b[0][0]) || a[1] - b[1]).map(([x]) => x);
+const exName = id => (state.settings.names[id] || '').trim() || (EX[id] ? EX[id].he || EX[id].en : 'תרגיל שנמחק');
+// "כתפיים · משקולות", plus the English name when the Hebrew one is shown
+function exSub(id) {
+  const e = EX[id]; if (!e) return '';
+  return [e.m >= 0 ? MUSCLES[e.m] : '', EQUIP[e.q] || '', e.he && e.en && !state.settings.names[id] ? e.en : ''].filter(Boolean).join(' · ');
 }
-function plan(day) {
-  return groups(day).map(([g, ids]) => [g, allIn(day, g, ids).filter(id => !state.settings.off[id])]).filter(([, ids]) => ids.length);
+
+// ---------- The program: days → muscle groups → exercises, all of it the viewer's ----------
+// settings.program = { days: [{ id, name, groups: [{ name, ex: [{ id, sets, reps }] }] }], rest, perWeek, sets }
+const P = () => state.settings.program || null;
+const days = () => (P() ? P().days : []);
+const dayOf = id => days().find(d => d.id === id) || null;
+const SETS_MAX = 6, REPS_DEFAULT = '8-12';
+function plan(dayId) {
+  const d = dayOf(dayId);
+  return d ? d.groups.map(g => [g.name, g.ex.map(x => x.id)]).filter(([, ids]) => ids.length) : [];
 }
+function slotCfg(dayId, id) {
+  const d = dayOf(dayId);
+  for (const g of d ? d.groups : []) { const x = g.ex.find(e => e.id === id); if (x) return x; }
+  return { id, sets: 3, reps: REPS_DEFAULT };
+}
+const repTop = reps => { const n = String(reps || '').match(/\d+/g); return n ? Math.max(...n.map(Number)) : 0; };
+const restSec = () => (P() && P().rest) || 90;
+const perWeek = () => (P() && P().perWeek) || 4;
+const dayName = id => { const d = dayOf(id); return d ? d.name || 'אימון' : null; };
+const sessionName = s => dayName(s.day) || s.dayName || (s.day === 'A' || s.day === 'B' ? 'אימון ' + s.day : 'אימון');
+let idSeq = 0;
+const newId = p => p + Date.now().toString(36) + (idSeq++).toString(36);
 // One set as "12 ח׳, 40 ק״ג" (ח׳ = repetitions, ק״ג = kilograms)
 const fmtSet = x => [x.r ? x.r + ' ח׳' : '', x.w ? x.w + ' ק״ג' : ''].filter(Boolean).join(', ') || '—';
-// Muscle group of an exercise as laid out in the plan (custom ones included)
+// Where an exercise is listed: its group in the program, else its muscle area
 function groupOf(id) {
-  for (const day of ['A', 'B']) for (const [g, ids] of PLAN[day]) if (allIn(day, g, ids).includes(id)) return g;
-  return 'אחר';
+  for (const d of days()) for (const g of d.groups) if (g.ex.some(x => x.id === id)) return g.name;
+  const a = areaOfEx(id); return a >= 0 ? AREAS[a] : 'אחר';
 }
-const GROUP_ORDER = () => [...new Set(['A', 'B'].flatMap(d => groups(d).map(([g]) => g))), 'אחר'];
-const exName = id => (state.settings.names[id] || '').trim() || (EX[id] ? EX[id].he : 'תרגיל שנמחק');
-const SETS_DEFAULT = 2, SETS_MAX = 6, REP_TOP = 12, REST_SEC = 90;
+const GROUP_ORDER = () => [...new Set([...days().flatMap(d => d.groups.map(g => g.name)), ...AREAS, 'אחר'])];
+
+// Starting points for a new program; every detail can be changed afterwards
+const TEMPLATES = [
+  { k: 'ab', name: 'A/B', desc: 'שני אימונים מתחלפים, 3-4 פעמים בשבוע', perWeek: 4, ids: ['A', 'B'], days: [
+    ['אימון A', [['רגליים', ['legpress', 'legext', 'legcurl', 'calves']], ['חזה', ['dbbench', 'incdb', 'pecfly']], ['יד אחורית', ['pushdown', 'ohext']]]],
+    ['אימון B', [['גב', ['latpull', 'row', 'pullover', 'lowback']], ['כתפיים', ['shpress', 'lateral', 'reardelt']], ['יד קדמית', ['curl', 'hammer']]]]] },
+  { k: 'ul', name: 'Upper / Lower', desc: 'פלג גוף עליון ותחתון, 4 פעמים בשבוע', perWeek: 4, days: [
+    ['פלג עליון', [['חזה', ['Barbell_Bench_Press_-_Medium_Grip', 'incdb']], ['גב', ['latpull', 'Seated_Cable_Rows']], ['כתפיים', ['shpress', 'lateral']], ['יד קדמית', ['curl']], ['יד אחורית', ['pushdown']]]],
+    ['פלג תחתון', [['רגליים', ['Barbell_Squat', 'legpress', 'Romanian_Deadlift', 'legcurl', 'legext', 'calves']], ['בטן', ['Hanging_Leg_Raise', 'Cable_Crunch']]]]] },
+  { k: 'ppl', name: 'Push / Pull / Legs', desc: 'דחיפה, משיכה ורגליים, 3-6 פעמים בשבוע', perWeek: 3, days: [
+    ['דחיפה', [['חזה', ['Barbell_Bench_Press_-_Medium_Grip', 'incdb', 'Cable_Crossover']], ['כתפיים', ['shpress', 'lateral']], ['יד אחורית', ['pushdown', 'ohext']]]],
+    ['משיכה', [['גב', ['Pullups', 'latpull', 'Bent_Over_Barbell_Row', 'Seated_Cable_Rows']], ['כתף אחורית', ['Face_Pull', 'reardelt']], ['יד קדמית', ['Barbell_Curl', 'hammer']]]],
+    ['רגליים', [['רגליים', ['Barbell_Squat', 'legpress', 'Romanian_Deadlift', 'legcurl', 'legext', 'calves']], ['בטן', ['Plank', 'Cable_Crunch']]]]] },
+  { k: 'fb', name: 'Full Body', desc: 'אימון אחד לכל הגוף, 2-3 פעמים בשבוע', perWeek: 3, days: [
+    ['כל הגוף', [['רגליים', ['legpress', 'legcurl']], ['חזה', ['dbbench']], ['גב', ['latpull', 'row']], ['כתפיים', ['lateral']], ['ידיים', ['curl', 'pushdown']], ['בטן', ['Crunches']]]]] },
+  { k: 'empty', name: 'דף ריק', desc: 'בונים הכול לבד, מהתרגיל הראשון', perWeek: 3, days: [['אימון 1', []]] },
+];
+function fromTemplate(t) {
+  return {
+    days: t.days.map(([name, gs], i) => ({ id: (t.ids && t.ids[i]) || newId('d'), name,
+      groups: gs.map(([g, ids]) => ({ name: g, ex: ids.filter(id => EX[id]).map(id => ({ id, sets: 3, reps: REPS_DEFAULT })) })) })),
+    rest: 90, perWeek: t.perWeek, sets: 3,
+  };
+}
+
+// The fixed A/B card this log started with; turned into an editable program once (see migrateLegacy)
+const LEGACY_PLAN = {
+  A: [['רגליים', ['legpress', 'legext', 'legcurl', 'calves']], ['חזה', ['dbbench', 'incdb', 'pecfly']], ['יד אחורית', ['pushdown', 'ohext']]],
+  B: [['גב', ['latpull', 'row', 'pullover', 'lowback']], ['כתפיים', ['shpress', 'lateral', 'reardelt']], ['יד קדמית', ['curl', 'hammer']]],
+};
+function hasLegacy() {
+  const s = state.settings;
+  return state.sessions.some(x => x.day === 'A' || x.day === 'B') || Object.keys(state.drafts).length > 0
+    || [s.names, s.custom, s.off, s.order].some(o => o && Object.keys(o).length);
+}
+// The A/B log as it looked (its group order, switched-off and added exercises) becomes the program
+function migrateLegacy() {
+  const s = state.settings, ord = s.order || {}, off = s.off || {}, custom = s.custom || {};
+  const setsOf = id => { const l = lastFor(id); return Math.min(Math.max(l ? l.sets.length : 2, 2), SETS_MAX); };
+  s.program = { rest: 90, perWeek: 4, sets: 2, days: ['A', 'B'].map(k => {
+    const o = ord[k] || [], pos = g => { const i = o.indexOf(g); return i < 0 ? 1e3 : i; };
+    const gs = LEGACY_PLAN[k].map((x, i) => [x, i]).sort((a, b) => pos(a[0][0]) - pos(b[0][0]) || a[1] - b[1]).map(([x]) => x);
+    return { id: k, name: 'אימון ' + k, groups: gs.map(([g, ids]) => ({ name: g,
+      ex: [...ids, ...Object.keys(custom).filter(c => custom[c].day === k && custom[c].group === g)]
+        .filter(id => !off[id]).map(id => ({ id, sets: setsOf(id), reps: REPS_DEFAULT })) })) };
+  }) };
+  Object.values(custom).forEach(c => { delete c.day; delete c.group; });
+  delete s.order; delete s.off;
+}
+function ensureProgram() {
+  if (P() || !hasLegacy()) return false;
+  migrateLegacy(); syncCustom(); saveSettings(); return true;
+}
 
 // ---------- Storage: localStorage always, plus the artifact's private db when it is available ----------
 // Cloud layout (one flat per-viewer collection data/users/<uid>):
 //   "drafts"   { drafts, updated }   the workouts in progress
+//   "settings" the program, names, own exercises, theme
 //   "s_<id>"   one finished session
 //   "p_<exId>" { src }               a custom exercise photo
 // On load the newer of local and cloud wins, and sessions/photos are merged, so a reload never drops data.
-const APP_VERSION = '29.11.2026-2';
+const APP_VERSION = '29.11.2026-3';
 const LS_KEY = 'gymAB.v1';
-let state = { sessions: [], drafts: {}, photos: {}, updated: 0, settings: { off: {}, names: {}, custom: {}, updated: 0 } };
+const freshSettings = () => ({ names: {}, custom: {}, alts: {}, updated: 0 });
+let state = { sessions: [], drafts: {}, photos: {}, updated: 0, settings: freshSettings() };
 let storageOk = true;
 function lsRead() { try { const s = JSON.parse(localStorage.getItem(LS_KEY)); if (s && Array.isArray(s.sessions)) return s; } catch (e) {} return null; }
 function lsWrite() {
@@ -474,8 +640,9 @@ async function cloudInit() {
     localOnly.forEach(saveSessionRemote);
     Object.entries(state.photos).forEach(([k, v]) => { if (!remote.photos[k]) savePhotoRemote(k, v); });
     state.photos = Object.assign({}, remote.photos, state.photos);
-    if (remote.settings && remote.settings.updated > (state.settings.updated || 0)) { state.settings = Object.assign({ off: {}, names: {}, custom: {} }, remote.settings); syncCustom(); applyTheme(); }
+    if (remote.settings && remote.settings.updated > (state.settings.updated || 0)) { state.settings = Object.assign(freshSettings(), remote.settings); syncCustom(); applyTheme(); }
     else if (state.settings.updated) saveSettingsRemote();
+    ensureProgram();
     // Workouts in progress: the newer side wins.
     if ((remote.updated || 0) > (state.updated || 0)) {
       Object.values(remote.drafts).forEach(d => d && d.ex && Object.values(d.ex).forEach(sets => sets.splice(SETS_MAX)));
@@ -505,8 +672,11 @@ function saveDrafts() {
   clearTimeout(draftTimer);
   draftTimer = setTimeout(saveDraftsRemote, 600);
 }
+// Typing in the program editor saves locally at once and to the cloud once typing stops
+let settingsTimer = null;
+function saveSettingsSoon() { state.settings.updated = Date.now(); lsWrite(); clearTimeout(settingsTimer); settingsTimer = setTimeout(saveSettingsRemote, 600); }
 // Leaving or hiding the page sends any change still waiting for the timer.
-function flush() { if (draftTimer) saveDraftsRemote(); }
+function flush() { if (draftTimer) saveDraftsRemote(); if (settingsTimer) { clearTimeout(settingsTimer); settingsTimer = null; saveSettingsRemote(); } }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
 window.addEventListener('pagehide', flush);
 function showSaveProblem() {
@@ -521,67 +691,108 @@ const sorted = () => state.sessions.slice().sort((a, b) => a.date < b.date ? 1 :
 function setSync(t) { $('#syncNote').textContent = t; }
 let toastT;
 function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 2200); }
+// Line icons (24×24, stroked in the text colour)
+const ICONS = {
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  camera: '<path d="M4 8.5h3l1.8-2.5h6.4L17 8.5h3v10H4z"/><circle cx="12" cy="13.2" r="3.2"/>',
+  undo: '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v4h4"/>',
+  up: '<path d="M6 15l6-6 6 6"/>', down: '<path d="M6 9l6 6 6-6"/>', left: '<path d="M15 6l-6 6 6 6"/>', right: '<path d="M9 6l6 6-6 6"/>',
+  dumbbell: '<path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>',
+  swap: '<path d="M7 4L3 8l4 4"/><path d="M3 8h14"/><path d="M17 20l4-4-4-4"/><path d="M21 16H7"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+};
+const icon = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
+// Press once to arm, again within 3 s to do it
+function armed(el, label) {
+  if (el.dataset.armed) return true;
+  el.dataset.armed = '1'; const old = el.innerHTML;
+  if (label) el.textContent = label; else toast('לחץ שוב כדי למחוק');
+  el.classList.add('armed');
+  setTimeout(() => { if (el.isConnected) { delete el.dataset.armed; el.classList.remove('armed'); el.innerHTML = old; } }, 3000);
+  return false;
+}
 
 function lastFor(exId) {
   for (const s of sorted()) if (s.ex && s.ex[exId] && s.ex[exId].length) return { date: s.date, sets: s.ex[exId] };
   return null;
 }
-function nextDay() { const l = sorted().find(s => s.day === 'A' || s.day === 'B'); return l && l.day === 'A' ? 'B' : 'A'; }
+// The day after the last one trained, in program order
+function nextDay() {
+  const ids = days().map(d => d.id); if (!ids.length) return null;
+  const l = sorted().find(s => ids.includes(s.day));
+  return l ? ids[(ids.indexOf(l.day) + 1) % ids.length] : ids[0];
+}
 
+// A workout in progress: drafts[day] = { start, warm, date, ex: { slot: sets }, alt: { slot: exercise done instead } }
+function makeSets(id, n) {
+  const last = lastFor(id);
+  return Array.from({ length: n }, (_, i) => {
+    const p = last && (last.sets[i] || last.sets[last.sets.length - 1]);
+    return { w: p && p.w !== '' && p.w != null ? String(p.w) : '', r: '', done: false };
+  });
+}
+const eff = (d, slot) => (d && d.alt && d.alt[slot]) || slot;
 function draftFor(day) {
   let d = state.drafts[day];
-  if (!d) {
-    d = { start: null, warm: false, ex: {} };
-    plan(day).forEach(([, ids]) => ids.forEach(id => {
-      const last = lastFor(id);
-      const n = last ? Math.min(Math.max(last.sets.length, SETS_DEFAULT), SETS_MAX) : SETS_DEFAULT;
-      d.ex[id] = Array.from({ length: n }, (_, i) => {
-        const p = last && (last.sets[i] || last.sets[last.sets.length - 1]);
-        return { w: p && p.w !== '' && p.w != null ? String(p.w) : '', r: '', done: false };
-      });
-    }));
-    state.drafts[day] = d;
-  }
-  const inPlan = new Set(plan(day).flatMap(([, ids]) => ids));
-  Object.keys(d.ex).forEach(id => { if (!inPlan.has(id)) delete d.ex[id]; });
+  if (!d) d = state.drafts[day] = { start: null, warm: false, ex: {} };
+  d.alt = d.alt || {};
+  const ids = plan(day).flatMap(([, x]) => x), inPlan = new Set(ids);
+  Object.keys(d.ex).forEach(id => { if (!inPlan.has(id)) { delete d.ex[id]; delete d.alt[id]; } });
   // Exercises added to the plan after this draft was started
-  plan(day).forEach(([, ids]) => ids.forEach(id => {
-    if (!d.ex[id]) d.ex[id] = Array.from({ length: SETS_DEFAULT }, () => ({ w: '', r: '', done: false }));
-  }));
+  ids.forEach(id => { if (!d.ex[id]) d.ex[id] = makeSets(eff(d, id), Math.min(slotCfg(day, id).sets || 3, SETS_MAX)); });
   return d;
 }
 
 // ---------- Rendering ----------
-let view = null;
-const openGroups = new Set();  // folders the viewer opened, e.g. "A0
+let view = null, curDay = null, onboarding = false;
+const openGroups = new Set();  // folders the viewer opened, e.g. "A|0"
 function render() {
-  if (!view) view = nextDay();
-  ['A', 'B', 'C', 'H', 'S'].forEach(v => $('#tab' + v).setAttribute('aria-selected', String(view === v)));
-  const nd = nextDay();
-  ['A', 'B'].forEach(v => { const t = $('#tab' + v); t.classList.toggle('next', v === nd); t.setAttribute('aria-label', 'אימון ' + v + (v === nd ? ', הבא בתור' : '')); });
-  const weights = view === 'A' || view === 'B';
-  $('#workout').hidden = !weights;
+  const has = !!P();
+  $('#welcome').hidden = has;
+  $('#app').hidden = !has;
+  $('.tabbar').hidden = !has || onboarding;
+  document.body.classList.toggle('no-tabs', !has || onboarding);
+  if (!has) { renderWelcome(); return; }
+  if (!view) view = 'W';
+  if (!dayOf(curDay)) curDay = nextDay();
+  ['W', 'C', 'H', 'P', 'S'].forEach(v => $('#tab' + v).setAttribute('aria-selected', String(view === v)));
+  const w = view === 'W';
+  $('#workout').hidden = !w;
   $('#cardio').hidden = view !== 'C';
   $('#history').hidden = view !== 'H';
+  $('#program').hidden = view !== 'P';
   $('#settings').hidden = view !== 'S';
-  $('#progressRow').hidden = !weights;
-  $('h1').innerHTML = view === 'S' ? 'הגדרות' : view === 'H' ? 'היסטוריה' : view === 'C' ? '<b>אירובי</b>' : 'אימון <b>' + view + '</b>';
-  if (view === 'S') renderSettings(); else if (view === 'H') renderHistory(); else if (view === 'C') renderCardio(); else renderWorkout(view);
+  $('#progressRow').hidden = !w || !plan(curDay).length;
+  const nd = nextDay();
+  $('#dayBar').hidden = !w || days().length < 2;
+  $('#dayBar').innerHTML = days().map(d => `<button class="dchip${d.id === nd ? ' next' : ''}" data-day="${esc(d.id)}" aria-pressed="${d.id === curDay}">${esc(d.name || 'אימון')}</button>`).join('');
+  $('#title').innerHTML = view === 'S' ? 'הגדרות' : view === 'H' ? 'היסטוריה' : view === 'C' ? '<b>אירובי</b>'
+    : view === 'P' ? (onboarding ? 'התוכנית <b>שלך</b>' : 'התוכנית שלי') : esc(dayName(curDay) || 'אימון');
+  if (view === 'S') renderSettings(); else if (view === 'H') renderHistory(); else if (view === 'C') renderCardio();
+  else if (view === 'P') renderProgram(); else renderWorkout(curDay);
 }
 
 function picHTML(id) {
-  const e = EX[id], own = state.photos[id];
+  const own = state.photos[id], src = imgSrc(id, 0);
   const imgs = own
     ? `<img class="own" src="${esc(own)}" alt="${esc(exName(id))}">`
-    : !e.img ? `<span class="noimg">${icon('dumbbell')}</span>`
-    : `<img src="${IMG}${e.img}_0.jpg" alt="${esc(exName(id))}" loading="lazy"><img class="b" src="${IMG}${e.img}_1.jpg" alt="" loading="lazy">`;
-  return `<div class="pic${own ? ' own-pic' : ''}">${imgs}<button class="pic-btn" data-photo="${id}" aria-label="החלפת תמונה">${icon('camera')}</button>${own ? `<button class="pic-btn alt" data-photoreset="${id}" aria-label="חזרה לתמונה המקורית">${icon('undo')}</button>` : ''}</div>`;
+    : !src ? `<span class="noimg">${icon('dumbbell')}</span>`
+    : `<img src="${esc(src)}" alt="${esc(exName(id))}" loading="lazy"><img class="b" src="${esc(imgSrc(id, 1))}" alt="" loading="lazy">`;
+  return `<div class="pic${own ? ' own-pic' : ''}">${imgs}<button class="pic-btn" data-photo="${esc(id)}" aria-label="החלפת תמונה">${icon('camera')}</button>${own ? `<button class="pic-btn alt" data-photoreset="${esc(id)}" aria-label="חזרה לתמונה המקורית">${icon('undo')}</button>` : ''}</div>`;
+}
+// Small square picture for lists
+function thumbHTML(id) {
+  const src = state.photos[id] || imgSrc(id, 0);
+  return `<span class="thumb">${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : icon('dumbbell')}</span>`;
 }
 
 function groupDone(day, gi) { const d = state.drafts[day]; return plan(day)[gi][1].every(id => d.ex[id].every(x => x.done)); }
 function setFolder(key, open) {
   if (open) openGroups.add(key); else openGroups.delete(key);
-  const fh = document.querySelector(`[data-folder="${key}"]`); if (!fh) return;
+  const fh = [...document.querySelectorAll('[data-folder]')].find(x => x.dataset.folder === key); if (!fh) return;
   const f = fh.parentElement;
   f.classList.toggle('open', open);
   fh.setAttribute('aria-expanded', String(open));
@@ -589,10 +800,16 @@ function setFolder(key, open) {
 }
 
 function renderWorkout(day) {
+  if (!plan(day).length) {
+    $('#workout').innerHTML = `<div class="card empty-card"><h3>${days().length ? 'אין עדיין תרגילים באימון הזה' : 'אין עדיין ימי אימון'}</h3>
+      <p class="note">מוסיפים ימים, קבוצות שרירים ותרגילים בלשונית "תוכנית".</p>
+      <button class="primary" data-goprogram>לבניית התוכנית</button></div>`;
+    return;
+  }
   const d = draftFor(day);
-  if (!plan(day).some((_, gi) => openGroups.has(day + gi))) {
+  if (!plan(day).some((_, gi) => openGroups.has(day + '|' + gi))) {
     const gi = plan(day).findIndex((_, i) => !groupDone(day, i));
-    if (gi >= 0) openGroups.add(day + gi);
+    if (gi >= 0) openGroups.add(day + '|' + gi);
   }
   const ow = openWorkout();
   let html = ow && ow[0] === day ? `<button class="save-nag" id="nagSave">האימון פתוח כבר ${Math.round(ow[2])} דקות ועוד לא נשמר · <b>לשמור עכשיו</b></button>` : '';
@@ -602,9 +819,9 @@ function renderWorkout(day) {
       <span class="t"><b>חימום</b></span>
     </label>`;
   plan(day).forEach(([group, ids], gi) => {
-    const key = day + gi, open = openGroups.has(key);
+    const key = day + '|' + gi, open = openGroups.has(key);
     html += `<section class="folder${open ? ' open' : ''}" data-group="${gi}">
-      <button class="folder-head" data-folder="${key}" aria-expanded="${open}">
+      <button class="folder-head" data-folder="${esc(key)}" aria-expanded="${open}">
         <span class="fname">${esc(group)}</span>
         <span class="fmeta">${ids.length} תרגילים</span>
         <span class="fcount"></span>
@@ -618,7 +835,7 @@ function renderWorkout(day) {
       <button class="chip" data-wday="${today}" aria-pressed="${wd === today}">היום</button>
       <button class="chip" data-wday="${isoDay(yd)}" aria-pressed="${wd === isoDay(yd)}">אתמול</button>
       <input type="date" id="wDate" value="${wd}" max="${today}" aria-label="תאריך האימון"></div>`;
-  html += `<button class="primary" id="finishBtn">סיום אימון ${day}${wd !== today ? ' · ' + fmtDate(new Date(wd + 'T12:00').toISOString()) : ''}</button>
+  html += `<button class="primary" id="finishBtn">סיום ${esc(dayName(day))}${wd !== today ? ' · ' + fmtDate(new Date(wd + 'T12:00').toISOString()) : ''}</button>
     <div class="row"><button class="link" id="resetDay">איפוס האימון הנוכחי</button></div>`;
   $('#workout').innerHTML = html;
   updateProgress(day);
@@ -630,44 +847,50 @@ function weekStart0() { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(
 // Reps of set i last time (falls back to that session's last set)
 function lastReps(last, i) { if (!last) return ''; const p = last.sets[i] || last.sets[last.sets.length - 1]; return p && p.r ? String(p.r) : ''; }
 
-function exHTML(day, id) {
-  const e = EX[id], sets = state.drafts[day].ex[id], last = lastFor(id);
+// One exercise card. `slot` is the exercise in the program; when the machine is taken another one (eff) is done in its place,
+// with its own weights and its own "last time".
+function exHTML(day, slot) {
+  const d = state.drafts[day], id = eff(d, slot), sets = d.ex[slot], last = lastFor(id), cfg = slotCfg(day, slot), top = repTop(cfg.reps);
   const complete = sets.length && sets.every(s => s.done);
-  let lastTxt = '';
-  let upTxt = '';
+  let lastTxt = '', upTxt = '';
   if (last) {
     // Last time as one small pill per set: "9 ח׳ · 39 ק״ג"
     const pill = x => `<span class="prev">${x.r ? `<b>${esc(x.r)}</b>ח׳` : ''}${x.r && x.w ? '<i></i>' : ''}${x.w ? `<b>${esc(x.w)}</b>ק״ג` : ''}${!x.r && !x.w ? '—' : ''}</span>`;
     lastTxt = `<div class="last"><span class="prev-lbl">פעם קודמת</span>${last.sets.map(pill).join('')}</div>`;
-    if (last.sets.length && last.sets.every(x => +x.r >= REP_TOP)) upTxt = `<div class="up">הגעת ל-${REP_TOP} חזרות בכל הסטים. אפשר להעלות משקל.</div>`;
-  }
+    if (top && last.sets.length && last.sets.every(x => +x.r >= top)) upTxt = `<div class="up">הגעת ל-${top} חזרות בכל הסטים. אפשר להעלות משקל.</div>`;
+  } else if (id !== slot) lastTxt = `<div class="last"><span class="prev-lbl">פעם ראשונה בתרגיל הזה</span></div>`;
+  const swapped = id !== slot ? `<div class="swapped">${icon('swap')}<span>במקום <b>${esc(exName(slot))}</b></span>
+      <button class="link" data-unswap="${esc(slot)}">חזרה</button><button class="link" data-keepswap="${esc(slot)}">להשאיר בתוכנית</button></div>` : '';
   const rows = sets.map((s, i) => `
-    <div class="set-row${s.done ? ' on' : ''}" data-ex="${id}" data-i="${i}">
+    <div class="set-row${s.done ? ' on' : ''}" data-ex="${esc(slot)}" data-i="${i}">
       <span class="n">${i + 1}</span>
-      <span class="field" data-u="ק״ג"><input id="w-${day}-${id}-${i}" inputmode="decimal" placeholder="—" value="${esc(s.w)}" data-k="w" aria-label="משקל סט ${i + 1}"></span>
-      <span class="field" data-u="ח׳"><input id="r-${day}-${id}-${i}" inputmode="numeric" placeholder="${esc(lastReps(last, i) || '8-12')}" value="${esc(s.r)}" data-k="r" aria-label="חזרות סט ${i + 1}"></span>
+      <span class="field" data-u="ק״ג"><input inputmode="decimal" placeholder="—" value="${esc(s.w)}" data-k="w" aria-label="משקל סט ${i + 1}"></span>
+      <span class="field" data-u="ח׳"><input inputmode="numeric" placeholder="${esc(lastReps(last, i) || cfg.reps || '—')}" value="${esc(s.r)}" data-k="r" aria-label="חזרות סט ${i + 1}"></span>
       <button class="done-btn" data-done aria-label="סמן סט ${i + 1} כבוצע">${icon('check')}</button>
     </div>`).join('');
   return `
-  <article class="ex${complete ? ' complete' : ''}" id="ex-${id}">
+  <article class="ex${complete ? ' complete' : ''}${id !== slot ? ' is-alt' : ''}" data-slot="${esc(slot)}">
     <div class="ex-head">
       ${picHTML(id)}
       <div class="ex-info">
         <div class="ex-name"><span>${esc(exName(id))}</span><span class="chk" aria-hidden="true">${icon('check')}</span></div>
-        ${lastTxt}${upTxt}
+        ${swapped}${lastTxt}${upTxt}
       </div>
     </div>
     <div class="sets">${rows}
       <div class="set-tools">
-        ${sets.length > 1 ? `<button class="mini" data-del="${id}">− סט</button>` : ''}
-        ${sets.length < SETS_MAX ? `<button class="mini" data-add="${id}">+ סט</button>` : ''}
+        <button class="mini swap-btn" data-swap="${esc(slot)}">${icon('swap')} ${id !== slot ? 'תרגיל אחר' : 'החלפה'}</button>
+        <span class="grow"></span>
+        ${sets.length > 1 ? `<button class="mini" data-del="${esc(slot)}">− סט</button>` : ''}
+        ${sets.length < SETS_MAX ? `<button class="mini" data-add="${esc(slot)}">+ סט</button>` : ''}
       </div>
     </div>
   </article>`;
 }
+const cardOf = slot => [...document.querySelectorAll('#workout .ex')].find(x => x.dataset.slot === slot);
 
 function updateProgress(day) {
-  const d = state.drafts[day];
+  const d = state.drafts[day]; if (!d) return;
   let total = 0, done = 0;
   Object.values(d.ex).forEach(sets => sets.forEach(s => { total++; if (s.done) done++; }));
   $('#barFill').style.width = (total ? done / total * 100 : 0) + '%';
@@ -679,6 +902,23 @@ function updateProgress(day) {
     f.querySelector('.fcount').textContent = n === t ? '✓ הושלם' : `${n}/${t}`;
     f.classList.toggle('done', n === t);
   });
+}
+
+// Machine taken: do another exercise in this slot for today. Its weights start from its own last time.
+function setAlt(day, slot, alt) {
+  const d = draftFor(day);
+  if (!alt || alt === slot) delete d.alt[slot];
+  else {
+    d.alt[slot] = alt;
+    const h = state.settings.alts = state.settings.alts || {};
+    h[slot] = [alt, ...(h[slot] || []).filter(x => x !== alt)].slice(0, 8);
+    saveSettings();
+  }
+  d.ex[slot] = makeSets(alt || slot, d.ex[slot] ? d.ex[slot].length : slotCfg(day, slot).sets);
+  if (!d.start) d.start = new Date().toISOString();
+  saveDrafts();
+  const c = cardOf(slot); if (c) c.outerHTML = exHTML(day, slot);
+  updateProgress(day);
 }
 
 // Full chart: top weight per workout, with the weight on each point and dates along the bottom
@@ -715,11 +955,11 @@ function spark(points) {
 // Weights (or a marked day) = accent, cardio = --cardio, a day with both is split diagonally.
 const dayKey = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
 const HE_MONTHS = ['ינו', 'פבר', 'מרץ', 'אפר', 'מאי', 'יונ', 'יול', 'אוג', 'ספט', 'אוק', 'נוב', 'דצמ'];
-function heatYear(year, days, todayKey) {
+function heatYear(year, dayMap, todayKey) {
   const C = 7, jan1 = new Date(year, 0, 1), off = jan1.getDay();
   let cells = '', labels = '', n = 0;
   for (let d = new Date(jan1); d.getFullYear() === year; d.setDate(d.getDate() + 1)) {
-    const i = Math.round((d - jan1) / 864e5) + off, col = Math.floor(i / 7), row = d.getDay(), k = dayKey(d), v = days.get(k);
+    const i = Math.round((d - jan1) / 864e5) + off, col = Math.floor(i / 7), row = d.getDay(), k = dayKey(d), v = dayMap.get(k);
     if (d.getDate() === 1) labels += `<text class="lbl" x="${col * C + 9}" y="9" text-anchor="middle">${HE_MONTHS[d.getMonth()]}</text>`;
     if (v) n++;
     const x = col * C, y = 14 + row * C, S = C - 1;
@@ -731,11 +971,11 @@ function heatYear(year, days, todayKey) {
     <div class="heat"><svg viewBox="0 0 ${53 * C + C - 1} ${14 + 7 * C - 1}" role="img" aria-label="${n} ימי אימון ב-${year}">${labels}${cells}</svg></div></div>`;
 }
 function heatHTML(list) {
-  const days = new Map();  // dayKey → 1 weights, 2 cardio, 3 both
-  list.forEach(s => { const k = dayKey(new Date(s.date)); days.set(k, (days.get(k) || 0) | (s.day === 'C' ? 2 : 1)); });
+  const dayMap = new Map();  // dayKey → 1 weights, 2 cardio, 3 both
+  list.forEach(s => { const k = dayKey(new Date(s.date)); dayMap.set(k, (dayMap.get(k) || 0) | (s.day === 'C' ? 2 : 1)); });
   const now = new Date(), todayKey = dayKey(now), thisYear = now.getFullYear();
   const oldest = list.length ? new Date(list[list.length - 1].date) : now;
-  const inYear = [...days.keys()].filter(k => k.startsWith(thisYear + '-')).length;
+  const inYear = [...dayMap.keys()].filter(k => k.startsWith(thisYear + '-')).length;
   // Weeks in a row (Sunday–Saturday) with at least one training day; the current week counts once it has one
   const weekStart = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - x.getDay()); return x.getTime(); };
   const weeks = new Set(list.map(s => weekStart(new Date(s.date))));
@@ -743,9 +983,9 @@ function heatHTML(list) {
   if (!weeks.has(w)) w -= 7 * 864e5;
   while (weeks.has(w)) { streak++; const x = new Date(w); x.setDate(x.getDate() - 7); w = x.getTime(); }
   let body = '';
-  for (let y = thisYear; y >= oldest.getFullYear(); y--) body += heatYear(y, days, todayKey);
+  for (let y = thisYear; y >= oldest.getFullYear(); y--) body += heatYear(y, dayMap, todayKey);
   return `<div class="card"><h3>ימי אימון</h3>
-    <div class="heat-stats"><div><b>${days.size}</b><span>ימים בסך הכול</span></div><div><b>${inYear}</b><span>השנה</span></div><div><b>${streak}</b><span>שבועות ברצף</span></div></div>
+    <div class="heat-stats"><div><b>${dayMap.size}</b><span>ימים בסך הכול</span></div><div><b>${inYear}</b><span>השנה</span></div><div><b>${streak}</b><span>שבועות ברצף</span></div></div>
     <div class="heat-legend"><span><i></i>אימון</span><span><i class="cardio"></i>אירובי</span><span><i class="both"></i>שניהם</span><span><i class="idle"></i>מנוחה</span></div>
     ${body}</div>`;
 }
@@ -782,11 +1022,12 @@ function renderCardio() {
     </div>`;
 }
 $('#cardio').addEventListener('click', e => {
-  const chip = e.target.closest('[data-ctype]');
-  if (chip) { cardioType = chip.dataset.ctype; document.querySelectorAll('#cardio .chip').forEach(c => c.setAttribute('aria-pressed', String(c === chip))); return; }
-  const cday = e.target.closest('[data-cday]');
-  if (cday) { const d = new Date(); d.setDate(d.getDate() - +cday.dataset.cday); $('#cDate').value = isoDay(d); syncWhenChips(); return; }
-  if (e.target.id !== 'saveCardio') return;
+  const t = e.target;
+  const ct = t.closest('[data-ctype]');
+  if (ct) { cardioType = ct.dataset.ctype; document.querySelectorAll('#cardio [data-ctype]').forEach(b => b.setAttribute('aria-pressed', String(b === ct))); return; }
+  const cd = t.closest('[data-cday]');
+  if (cd) { const d = new Date(); d.setDate(d.getDate() - +cd.dataset.cday); $('#cDate').value = isoDay(d); syncWhenChips(); return; }
+  if (t.id !== 'saveCardio') return;
   const min = Math.round(+$('#cMin').value.replace(',', '.'));
   const km = $('#cKm').value.replace(',', '.').trim(), inc = $('#cInc').value.replace(',', '.').trim();
   if (!(min > 0)) { toast('כמה דקות עשית?'); $('#cMin').focus(); return; }
@@ -802,7 +1043,288 @@ $('#cardio').addEventListener('click', e => {
 });
 $('#cardio').addEventListener('change', e => { if (e.target.id === 'cDate') syncWhenChips(); });
 
-// ---------- Settings: switch exercises off/on, rename them, change their picture ----------
+// ---------- Welcome: the first screen builds your own program ----------
+function renderWelcome() {
+  $('#welcome').innerHTML = `
+    <div class="hero">
+      <span class="hero-ic">${icon('dumbbell')}</span>
+      <h1 class="hero-t">בוא נבנה את <b>התוכנית שלך</b></h1>
+      <p class="note">בחר נקודת התחלה. בשלב הבא משנים כל פרט: כמה ימים, איזה קבוצות שריר ובאיזה סדר, איזה תרגילים מתוך מאגר של ${LIB.length} תרגילים, כמה סטים וכמה חזרות.</p>
+    </div>
+    <div class="tpl-list">${TEMPLATES.map(t => `<button class="tpl" data-tpl="${t.k}">
+      <span class="tpl-top"><b>${esc(t.name)}</b><span class="note">${esc(t.desc)}</span></span>
+      ${t.days.some(([, gs]) => gs.length) ? `<span class="tpl-days">${t.days.map(([n, gs]) => `<span><em>${esc(n)}</em>${gs.map(([g]) => esc(g)).join(' · ')}</span>`).join('')}</span>` : ''}
+    </button>`).join('')}</div>
+    <div class="card"><details><summary>יש לך גיבוי ממכשיר אחר? שחזור</summary>
+      <div style="display:grid;gap:8px;padding-top:8px">
+        <p class="note">הדבק כאן את הגיבוי (מהיסטוריה ← גיבוי ושחזור) ולחץ "שחזור". האימונים והתוכנית יחזרו.</p>
+        <textarea id="backupTxt" spellcheck="false"></textarea>
+        <button class="ghost" id="restoreBackup">שחזור מהתיבה</button>
+      </div></details></div>`;
+}
+$('#welcome').addEventListener('click', e => {
+  const tp = e.target.closest('[data-tpl]');
+  if (tp) {
+    state.settings.program = fromTemplate(TEMPLATES.find(t => t.k === tp.dataset.tpl));
+    saveSettings();
+    onboarding = true; view = 'P'; pDay = null; curDay = null;
+    render(); window.scrollTo(0, 0);
+    return;
+  }
+  if (e.target.id === 'restoreBackup') restoreBackup();
+});
+
+// ---------- Program editor: days, groups, exercises, order, sets and reps ----------
+let pDay = null, openRow = null;
+function renderProgram() {
+  const pr = P(); if (!pr) return;
+  if (!dayOf(pDay)) pDay = (dayOf(curDay) ? curDay : (pr.days[0] || {}).id) || null;
+  const day = dayOf(pDay);
+  let html = onboarding ? `<div class="card intro"><p>זאת נקודת ההתחלה. אפשר לשנות כאן כל פרט: לשנות שמות, להוסיף ולמחוק ימים, קבוצות ותרגילים, ולסדר אותם. הכול נשמר מיד.</p></div>` : '';
+  html += `<div class="pdays">${pr.days.map(d => `<button class="dchip" data-pday="${esc(d.id)}" aria-pressed="${d.id === pDay}">${esc(d.name || 'ללא שם')}</button>`).join('')}
+    <button class="dchip add" data-addday>${icon('plus')} יום אימון</button></div>`;
+  if (day) {
+    const di = pr.days.indexOf(day), nd = pr.days.length;
+    html += `<div class="card pday">
+      <label class="fl"><span>שם האימון</span><input class="tin big" data-dayname value="${esc(day.name)}" maxlength="30" placeholder="למשל: אימון A, דחיפה, יום ראשון"></label>
+      <div class="ptools">
+        <button class="ibtn" data-movday="-1"${di ? '' : ' disabled'} aria-label="להזיז את היום מוקדם יותר">${icon('right')}</button>
+        <button class="ibtn" data-movday="1"${di < nd - 1 ? '' : ' disabled'} aria-label="להזיז את היום מאוחר יותר">${icon('left')}</button>
+        <span class="grow"></span>
+        <button class="mini" data-dupday>${icon('copy')} שכפול</button>
+        <button class="mini danger" data-delday>${icon('trash')} מחיקה</button>
+      </div>
+    </div>`;
+    day.groups.forEach((g, gi) => {
+      html += `<div class="card pgroup" data-gi="${gi}">
+        <div class="pg-head">
+          <input class="tin gname" data-gname="${gi}" value="${esc(g.name)}" maxlength="30" aria-label="שם קבוצת השריר">
+          <button class="ibtn" data-movg="-1"${gi ? '' : ' disabled'} aria-label="להזיז את ${esc(g.name)} למעלה">${icon('up')}</button>
+          <button class="ibtn" data-movg="1"${gi < day.groups.length - 1 ? '' : ' disabled'} aria-label="להזיז את ${esc(g.name)} למטה">${icon('down')}</button>
+          <button class="ibtn danger" data-delg aria-label="מחיקת ${esc(g.name)}">${icon('trash')}</button>
+        </div>
+        ${g.ex.map((x, xi) => rowHTML(g, gi, x, xi)).join('') || '<p class="empty">אין עדיין תרגילים בקבוצה הזאת.</p>'}
+        <button class="ghost add-ex" data-addex>${icon('plus')} הוספת תרגיל</button>
+      </div>`;
+    });
+    const sugg = [...AREAS, 'כתף אחורית', 'ישבן', 'תאומים', 'ידיים', 'כל הגוף'].filter(a => !day.groups.some(g => g.name === a));
+    html += `<div class="card"><h3>הוספת קבוצת שרירים</h3>
+      <div class="chips">${sugg.map(a => `<button class="chip" data-addg="${esc(a)}">${icon('plus')} ${esc(a)}</button>`).join('')}<button class="chip" data-addg="">${icon('plus')} שם אחר</button></div></div>`;
+  } else {
+    html += `<div class="card empty-card"><h3>אין עדיין ימי אימון</h3><p class="note">לחץ "יום אימון" למעלה כדי להתחיל.</p></div>`;
+  }
+  html += `<div class="card"><h3>כללי</h3>
+    <div class="opt"><span>מנוחה בין סטים</span><div class="chips">${[45, 60, 90, 120, 180].map(n => `<button class="chip" data-rest="${n}" aria-pressed="${pr.rest === n}">${n >= 120 ? n / 60 + ' דק׳' : n + '″'}</button>`).join('')}</div></div>
+    <div class="opt"><span>יעד אימונים בשבוע</span><div class="chips">${[2, 3, 4, 5, 6].map(n => `<button class="chip" data-perweek="${n}" aria-pressed="${pr.perWeek === n}">${n}</button>`).join('')}</div></div>
+  </div>`;
+  if (onboarding) html += `<div class="ob-foot"><button class="primary" id="obDone">סיום, מתחילים להתאמן</button></div>`;
+  else html += `<div class="card"><details><summary>התחלה מחדש מתבנית</summary>
+      <div style="display:grid;gap:8px;padding-top:8px">
+        <p class="note">מחליף את כל התוכנית בתבנית. האימונים שכבר שמרת וההיסטוריה נשארים.</p>
+        <div class="chips">${TEMPLATES.map(t => `<button class="chip" data-retpl="${t.k}">${esc(t.name)}</button>`).join('')}</div>
+      </div></details></div>`;
+  $('#program').innerHTML = html;
+}
+function rowHTML(g, gi, x, xi) {
+  const key = pDay + '|' + gi + '|' + x.id, open = openRow === key;
+  return `<div class="prow${open ? ' open' : ''}" data-xi="${xi}">
+    <button class="prow-main" data-openrow="${esc(key)}" aria-expanded="${open}">
+      ${thumbHTML(x.id)}<span class="pn"><b>${esc(exName(x.id))}</b><small>${x.sets} סטים · ${esc(x.reps || '—')} חזרות</small></span>
+      <span class="chev">${icon('down')}</span>
+    </button>
+    ${open ? `<div class="prow-edit">
+      <div class="opt"><span>סטים</span><span class="stepper"><button class="ibtn" data-setsd="-1" aria-label="פחות סטים"${x.sets > 1 ? '' : ' disabled'}>−</button><b class="num">${x.sets}</b><button class="ibtn" data-setsd="1" aria-label="יותר סטים"${x.sets < SETS_MAX ? '' : ' disabled'}>+</button></span></div>
+      <label class="opt"><span>חזרות</span><input class="tin" data-reps value="${esc(x.reps || '')}" placeholder="8-12" maxlength="12"></label>
+      <label class="opt"><span>שם</span><input class="tin" data-rename="${esc(x.id)}" value="${esc(exName(x.id))}" placeholder="${esc(EX[x.id] ? EX[x.id].he || EX[x.id].en : '')}" maxlength="50"></label>
+      <p class="note" style="margin:0">${esc(exSub(x.id))}</p>
+      <div class="ptools">
+        <button class="ibtn" data-movx="-1"${xi ? '' : ' disabled'} aria-label="למעלה">${icon('up')}</button>
+        <button class="ibtn" data-movx="1"${xi < g.ex.length - 1 ? '' : ' disabled'} aria-label="למטה">${icon('down')}</button>
+        <span class="grow"></span>
+        <button class="mini" data-replace>${icon('swap')} החלפה</button>
+        <button class="mini danger" data-delx>${icon('trash')} הסרה</button>
+      </div>
+    </div>` : ''}
+  </div>`;
+}
+// Re-draw the editor where the viewer is, and keep the program saved
+function programChanged(keepScroll = true) {
+  saveSettings();
+  const y = window.scrollY; renderProgram(); if (keepScroll) window.scrollTo(0, y);
+}
+const move = (arr, i, dir) => { const j = i + dir; if (j < 0 || j >= arr.length) return false; [arr[i], arr[j]] = [arr[j], arr[i]]; return true; };
+$('#program').addEventListener('click', e => {
+  const t = e.target, pr = P(), day = dayOf(pDay);
+  const pd = t.closest('[data-pday]');
+  if (pd) { pDay = pd.dataset.pday; openRow = null; renderProgram(); return; }
+  if (t.closest('[data-addday]')) {
+    const n = pr.days.length, d = { id: newId('d'), name: 'אימון ' + (n < 26 ? String.fromCharCode(65 + n) : n + 1), groups: [] };
+    pr.days.push(d); pDay = d.id; programChanged();
+    const inp = $('#program [data-dayname]'); if (inp) { inp.focus(); inp.select(); }
+    return;
+  }
+  const rp = t.closest('[data-rest]'); if (rp) { pr.rest = +rp.dataset.rest; programChanged(); return; }
+  const pw = t.closest('[data-perweek]'); if (pw) { pr.perWeek = +pw.dataset.perweek; programChanged(); return; }
+  if (t.id === 'obDone') { onboarding = false; view = 'W'; curDay = nextDay(); render(); window.scrollTo(0, 0); toast('התוכנית מוכנה. בהצלחה!'); return; }
+  const rt = t.closest('[data-retpl]');
+  if (rt) {
+    if (!armed(rt, 'לחץ שוב להחלפת התוכנית')) return;
+    state.settings.program = fromTemplate(TEMPLATES.find(x => x.k === rt.dataset.retpl));
+    state.drafts = {}; touch(); saveDraftsRemote();
+    pDay = null; openRow = null; programChanged(false); window.scrollTo(0, 0); toast('התוכנית הוחלפה');
+    return;
+  }
+  if (!day) return;
+  const md = t.closest('[data-movday]');
+  if (md) { if (move(pr.days, pr.days.indexOf(day), +md.dataset.movday)) programChanged(); return; }
+  if (t.closest('[data-dupday]')) {
+    const c = JSON.parse(JSON.stringify(day)); c.id = newId('d'); c.name = (day.name || 'אימון') + ' (עותק)';
+    pr.days.splice(pr.days.indexOf(day) + 1, 0, c); pDay = c.id; programChanged(); toast('היום שוכפל'); return;
+  }
+  const dd = t.closest('[data-delday]');
+  if (dd) {
+    if (!armed(dd, 'לחץ שוב למחיקת היום')) return;
+    pr.days.splice(pr.days.indexOf(day), 1); delete state.drafts[day.id]; touch(); saveDraftsRemote();
+    pDay = null; programChanged(); toast(`${day.name || 'היום'} נמחק`); return;
+  }
+  const ag = t.closest('[data-addg]');
+  if (ag) {
+    day.groups.push({ name: ag.dataset.addg || 'קבוצה חדשה', ex: [] }); programChanged();
+    if (!ag.dataset.addg) { const all = document.querySelectorAll('#program [data-gname]'), inp = all[all.length - 1]; inp.focus(); inp.select(); }
+    else { const cards = document.querySelectorAll('#program .pgroup'); cards[cards.length - 1].scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    return;
+  }
+  const gc = t.closest('.pgroup'); if (!gc) return;
+  const gi = +gc.dataset.gi, g = day.groups[gi];
+  const mg = t.closest('[data-movg]');
+  if (mg) { if (move(day.groups, gi, +mg.dataset.movg)) { openRow = null; programChanged(); } return; }
+  const dg = t.closest('[data-delg]');
+  if (dg) { if (g.ex.length && !armed(dg)) return; day.groups.splice(gi, 1); openRow = null; programChanged(); toast(`${g.name} נמחקה`); return; }
+  if (t.closest('[data-addex]')) { openPicker({ mode: 'add', day: day.id, gi, area: areaOfName(g.name) }); return; }
+  const row = t.closest('.prow'); if (!row) return;
+  const xi = +row.dataset.xi, x = g.ex[xi];
+  const orow = t.closest('[data-openrow]');
+  if (orow) { openRow = openRow === orow.dataset.openrow ? null : orow.dataset.openrow; const y = window.scrollY; renderProgram(); window.scrollTo(0, y); return; }
+  const sd = t.closest('[data-setsd]');
+  if (sd) { x.sets = Math.min(SETS_MAX, Math.max(1, x.sets + +sd.dataset.setsd)); programChanged(); return; }
+  const mx = t.closest('[data-movx]');
+  if (mx) { if (move(g.ex, xi, +mx.dataset.movx)) { openRow = pDay + '|' + gi + '|' + x.id; programChanged(); } return; }
+  if (t.closest('[data-replace]')) { openPicker({ mode: 'replace', day: day.id, gi, xi, area: areaOfEx(x.id) }); return; }
+  if (t.closest('[data-delx]')) { g.ex.splice(xi, 1); openRow = null; programChanged(); toast(`${exName(x.id)} הוסר מהתוכנית`); return; }
+});
+$('#program').addEventListener('input', e => {
+  const t = e.target, day = dayOf(pDay); if (!day) return;
+  if (t.dataset.dayname !== undefined) {
+    day.name = t.value; saveSettingsSoon();
+    const chip = [...document.querySelectorAll('#program [data-pday]')].find(c => c.dataset.pday === day.id); if (chip) chip.textContent = t.value || 'ללא שם';
+    return;
+  }
+  if (t.dataset.gname !== undefined) { day.groups[+t.dataset.gname].name = t.value; saveSettingsSoon(); return; }
+  const row = t.closest('.prow'), gc = t.closest('.pgroup'); if (!row || !gc) return;
+  const x = day.groups[+gc.dataset.gi].ex[+row.dataset.xi];
+  if (t.dataset.reps !== undefined) { x.reps = t.value.trim(); saveSettingsSoon(); row.querySelector('.pn small').textContent = `${x.sets} סטים · ${x.reps || '—'} חזרות`; return; }
+  if (t.dataset.rename !== undefined) {
+    const id = t.dataset.rename, v = t.value.trim();
+    if (EX[id] && EX[id].custom) { state.settings.custom[id].he = v; syncCustom(); }
+    else if (v && EX[id] && v !== (EX[id].he || EX[id].en)) state.settings.names[id] = v; else delete state.settings.names[id];
+    saveSettingsSoon(); row.querySelector('.pn b').textContent = exName(id);
+  }
+});
+// Empty names fall back to something readable once the field is left
+$('#program').addEventListener('change', e => {
+  const t = e.target, day = dayOf(pDay); if (!day) return;
+  if (t.dataset.dayname !== undefined && !t.value.trim()) { day.name = 'אימון'; programChanged(); }
+  if (t.dataset.gname !== undefined && !t.value.trim()) { day.groups[+t.dataset.gname].name = 'קבוצה'; programChanged(); }
+});
+
+// ---------- Exercise picker: search the library, filter by muscle, or make up a new exercise ----------
+// mode 'add' (to a group), 'replace' (an exercise in the program), 'swap' (today only, machine taken)
+let pk = null;
+const norm = s => String(s || '').toLowerCase().replace(/[֑-ׇ״׳"'`]/g, '').replace(/[-_/(),.]+/g, ' ').replace(/\s+/g, ' ').trim();
+const HAY = {};
+const hay = id => HAY[id] || (HAY[id] = norm([exName(id), EX[id].he, EX[id].en, EX[id].m >= 0 ? MUSCLES[EX[id].m] : '', EQUIP[EX[id].q]].join(' ')));
+function openPicker(o) {
+  pk = Object.assign({ q: '', limit: 60 }, o);
+  if (pk.area == null || pk.area < 0) pk.area = -1;
+  const day = dayOf(pk.day);
+  $('#pkTitle').textContent = pk.mode === 'swap' ? 'המכונה תפוסה? בחר תרגיל אחר' : pk.mode === 'replace' ? 'החלפת תרגיל בתוכנית' : 'הוספת תרגילים';
+  $('#pkSub').textContent = pk.mode === 'swap' ? `במקום ${exName(pk.slot)}, רק לאימון הזה. המשקלים נשמרים לתרגיל החדש בנפרד.`
+    : pk.mode === 'replace' ? `במקום ${exName(day.groups[pk.gi].ex[pk.xi].id)}` : `ל${day.name} · ${day.groups[pk.gi].name}`;
+  $('#pkQ').value = '';
+  $('#sheet').hidden = false; document.body.classList.add('lock');
+  drawPicker();
+  $('#pkList').scrollTop = 0;
+}
+function closePicker() { pk = null; $('#sheet').hidden = true; document.body.classList.remove('lock'); }
+function inDay(id) { const d = dayOf(pk.day); return !!d && d.groups.some(g => g.ex.some(x => x.id === id)); }
+function pkRow(id) {
+  const used = pk.mode !== 'swap' && inDay(id), cur = pk.mode === 'swap' && eff(state.drafts[pk.day], pk.slot) === id;
+  return `<button class="pk-row${used || cur ? ' used' : ''}" data-pickid="${esc(id)}">
+    ${thumbHTML(id)}<span class="pn"><b>${esc(exName(id))}</b><small>${esc(exSub(id))}</small></span>
+    <span class="pk-act">${used ? icon('check') + 'בתוכנית' : cur ? icon('check') + 'עכשיו' : icon('plus')}</span></button>`;
+}
+function drawPicker() {
+  $('#pkAreas').innerHTML = [`<button class="chip" data-area="-1" aria-pressed="${pk.area < 0}">הכול</button>`,
+    ...AREAS.map((a, i) => `<button class="chip" data-area="${i}" aria-pressed="${pk.area === i}">${a}</button>`)].join('');
+  const q = norm(pk.q), words = q ? q.split(' ') : [];
+  let ids = Object.keys(EX).filter(id => (pk.area < 0 || areaOfEx(id) === pk.area) && words.every(w => hay(id).includes(w)));
+  if (q) {
+    // Names that start with the search first, Hebrew names before English ones
+    const score = id => (norm(exName(id)).startsWith(q) ? 0 : 2) + (EX[id].he ? 0 : 1);
+    ids.sort((a, b) => score(a) - score(b));
+  } else if (pk.area < 0) {
+    ids.sort((a, b) => (EX[a].he ? 0 : 1) - (EX[b].he ? 0 : 1));
+  }
+  let html = '';
+  if (pk.mode === 'swap' && !q) {
+    const slot = pk.slot, before = ((state.settings.alts || {})[slot] || []).filter(id => EX[id]);
+    if (eff(state.drafts[pk.day], slot) !== slot) html += `<div class="pk-sec">התרגיל בתוכנית</div>` + pkRow(slot);
+    if (before.length) html += `<div class="pk-sec">החלפות קודמות</div>` + before.map(pkRow).join('');
+    const m = EX[slot] ? EX[slot].m : -1;
+    const same = ids.filter(id => id !== slot && !before.includes(id) && EX[id].m === m && m >= 0);
+    if (same.length) html += `<div class="pk-sec">אותו שריר: ${esc(MUSCLES[m])}</div>` + same.slice(0, 40).map(pkRow).join('');
+    ids = ids.filter(id => id !== slot && !before.includes(id) && !same.includes(id));
+    if (ids.length) html += `<div class="pk-sec">${pk.area < 0 ? 'כל התרגילים' : esc(AREAS[pk.area])}</div>`;
+  }
+  html += ids.slice(0, pk.limit).map(pkRow).join('');
+  if (ids.length > pk.limit) html += `<button class="ghost more" data-more>עוד ${ids.length - pk.limit} תרגילים</button>`;
+  if (!ids.length && !html) html += `<p class="empty" style="padding:8px 4px">לא נמצא תרגיל כזה במאגר.</p>`;
+  if (q) html += `<button class="pk-row new" data-pknew><span class="thumb">${icon('plus')}</span><span class="pn"><b>תרגיל חדש: "${esc(pk.q.trim())}"</b><small>לא מצאת? הוסף אותו בשם הזה</small></span></button>`;
+  $('#pkList').innerHTML = html;
+}
+function pickExercise(id) {
+  const day = dayOf(pk.day);
+  if (pk.mode === 'swap') {
+    const slot = pk.slot; closePicker(); setAlt(day.id, slot, id === slot ? null : id);
+    toast(id === slot ? `חזרה ל${exName(slot)}` : `היום: ${exName(id)} במקום ${exName(slot)}`);
+    return;
+  }
+  if (inDay(id)) { toast(`${exName(id)} כבר ב${day.name}`); return; }
+  const g = day.groups[pk.gi];
+  if (pk.mode === 'replace') {
+    const x = g.ex[pk.xi], old = x.id; x.id = id;
+    closePicker(); openRow = pDay + '|' + pk.gi + '|' + id; programChanged(); toast(`${exName(old)} הוחלף ב${exName(id)}`);
+    return;
+  }
+  g.ex.push({ id, sets: P().sets || 3, reps: REPS_DEFAULT });
+  programChanged(); drawPicker(); toast(`נוסף: ${exName(id)}`);
+}
+$('#sheet').addEventListener('click', e => {
+  const t = e.target;
+  if (t.closest('[data-close]')) { closePicker(); return; }
+  const ar = t.closest('[data-area]'); if (ar) { pk.area = +ar.dataset.area; pk.limit = 60; drawPicker(); $('#pkList').scrollTop = 0; return; }
+  if (t.closest('[data-more]')) { pk.limit += 80; drawPicker(); return; }
+  if (t.closest('[data-pknew]')) {
+    const id = newId('x'), m = pk.area >= 0 ? AREA_OF.indexOf(pk.area) : -1;
+    state.settings.custom[id] = { he: pk.q.trim(), m }; syncCustom(); saveSettings();
+    pickExercise(id); return;
+  }
+  const pi = t.closest('[data-pickid]'); if (pi) pickExercise(pi.dataset.pickid);
+});
+$('#pkQ').addEventListener('input', e => { pk.q = e.target.value; pk.limit = 60; drawPicker(); $('#pkList').scrollTop = 0; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && pk) closePicker(); });
+
+// ---------- Settings: theme and notifications ----------
 const ACCENTS = [['orange', 'כתום', '#ffb020', '#ff6a1a'], ['red', 'אדום', '#ff6b5f', '#e11d48'], ['blue', 'כחול', '#38bdf8', '#6366f1'],
   ['green', 'ירוק', '#a3e635', '#16a34a'], ['purple', 'סגול', '#d08cff', '#7c3aed'], ['gold', 'זהב', '#e0a92e', '#c28a12']];
 function applyTheme() {
@@ -814,7 +1336,7 @@ function applyTheme() {
 function renderSettings() {
   const perm = 'Notification' in window ? Notification.permission : 'none';
   const th = state.settings.theme || {};
-  let html = `<p class="note" style="margin:0">גרסה ${APP_VERSION}</p>
+  $('#settings').innerHTML = `<p class="note" style="margin:0">גרסה ${APP_VERSION}</p>
     <div class="card"><h3>עיצוב</h3>
       <div class="swatches">${ACCENTS.map(([k, name, a, b]) => `<button class="swatch" data-accent="${k}" aria-pressed="${(th.accent || 'orange') === k}" aria-label="${name}" title="${name}" style="background:linear-gradient(135deg,${a},${b})"></button>`).join('')}</div>
       <div class="chips">${[['dark', 'כהה'], ['light', 'בהיר']].map(([k, n]) => `<button class="chip" data-mode="${k}" aria-pressed="${(th.mode || 'dark') === k}">${n}</button>`).join('')}</div>
@@ -823,28 +1345,7 @@ function renderSettings() {
     <p class="note" style="margin:0">${perm === 'granted' ? 'פעיל: כשהמנוחה נגמרת תקבל התראה, צליל ורטט.' : perm === 'denied' ? 'ההתראות חסומות. אפשר להפעיל אותן בהגדרות הטלפון, תחת האתר או האפליקציה.' : perm === 'none' ? 'הדפדפן הזה לא תומך בהתראות. באייפון: הוסף את האתר למסך הבית ופתח אותו משם. בינתיים יש צליל ורטט.' : 'כשהמנוחה נגמרת תקבל התראה, גם אם האפליקציה ברקע.'}</p>
     ${perm === 'default' ? '<button class="ghost" id="askNotify">הפעלת התראות</button>' : ''}
     <button class="ghost" id="testNotify">בדיקה (5 שניות)</button></div>
-    <div class="card"><h3>סדר קבוצות השרירים</h3>
-      <p class="note" style="margin:0">בסדר הזה הקבוצות יופיעו באימון.</p>
-      ${['A', 'B'].map(day => `<div class="ord-day">אימון ${day}</div>` + groups(day).map(([g], i, a) => `
-        <div class="ord-row"><span class="n num">${i + 1}</span><span>${esc(g)}</span>
-          <button data-move="${day}" data-gi="${i}" data-dir="-1" aria-label="להזיז את ${esc(g)} למעלה"${i ? '' : ' disabled'}>${icon('up')}</button>
-          <button data-move="${day}" data-gi="${i}" data-dir="1" aria-label="להזיז את ${esc(g)} למטה"${i < a.length - 1 ? '' : ' disabled'}>${icon('down')}</button>
-        </div>`).join('')).join('')}
-    </div>
-    <p class="note" style="margin:0">תרגיל כבוי לא מופיע באימון, וההיסטוריה שלו נשמרת. כדי להחזיר שם מקורי, מחק את כל הטקסט בתיבה.</p>`;
-  ['A', 'B'].forEach(day => groups(day).forEach(([group, ids]) => {
-    html += `<div class="card"><h3>אימון ${day} · ${esc(group)}</h3>${allIn(day, group, ids).map(id => {
-      const on = !state.settings.off[id], custom = EX[id].custom;
-      return `<div class="set-ex${on ? '' : ' off'}" data-sid="${id}">
-        ${picHTML(id)}
-        <div><input type="text" data-name="${id}" value="${esc(exName(id))}" placeholder="${custom ? 'שם התרגיל' : esc(EX[id].he)}" aria-label="שם התרגיל">
-          ${custom ? `<button class="link danger" data-remove="${id}">מחיקת התרגיל</button>` : state.settings.names[id] ? `<div class="sub">במקור: ${esc(EX[id].he)}</div>` : ''}</div>
-        <button class="switch" role="switch" data-toggle="${id}" aria-checked="${on}" aria-label="${on ? 'כיבוי' : 'הדלקה'} ${esc(exName(id))}"></button>
-      </div>`;
-    }).join('')}
-    <button class="ghost add-ex" data-addex="${day}" data-group="${esc(group)}">+ הוספת תרגיל</button></div>`;
-  }));
-  $('#settings').innerHTML = html;
+    <p class="note" style="margin:0">את התרגילים, הסדר, הסטים והחזרות משנים בלשונית "תוכנית".</p>`;
 }
 $('#settings').addEventListener('click', e => {
   const t = e.target;
@@ -853,78 +1354,23 @@ $('#settings').addEventListener('click', e => {
     state.settings.theme = Object.assign({}, state.settings.theme, ac ? { accent: ac.dataset.accent } : { mode: md.dataset.mode });
     applyTheme(); saveSettings(); renderSettings(); return;
   }
-  const mv = t.closest('[data-move]');
-  if (mv) {
-    const day = mv.dataset.move, i = +mv.dataset.gi, j = i + +mv.dataset.dir, names = groups(day).map(([g]) => g);
-    if (j < 0 || j >= names.length) return;
-    [names[i], names[j]] = [names[j], names[i]];
-    state.settings.order = Object.assign({}, state.settings.order, { [day]: names });
-    // Open folders are remembered by position, so start this day fresh
-    [...openGroups].filter(k => k[0] === day).forEach(k => openGroups.delete(k));
-    saveSettings(); renderSettings();
-    const b = document.querySelector(`[data-move="${day}"][data-gi="${j}"][data-dir="${mv.dataset.dir}"]`);
-    (b && !b.disabled ? b : document.querySelector(`[data-move="${day}"][data-gi="${j}"]:not(:disabled)`))?.focus();
-    return;
-  }
   if (t.id === 'askNotify') { askNotify(true); return; }
   if (t.id === 'testNotify') { askNotify(false); startRest(5); toast('בעוד 5 שניות'); return; }
-  const ad = t.closest('[data-addex]');
-  if (ad) {
-    const id = 'x' + Date.now();
-    state.settings.custom[id] = { he: '', day: ad.dataset.addex, group: ad.dataset.group };
-    syncCustom(); saveSettings(); renderSettings();
-    const inp = document.querySelector(`[data-name="${id}"]`); inp.value = ''; inp.focus();
-    return;
-  }
-  const rm = t.closest('[data-remove]');
-  if (rm) {
-    if (!rm.dataset.armed) { rm.dataset.armed = '1'; rm.textContent = 'לחץ שוב למחיקה'; return; }
-    const id = rm.dataset.remove, name = exName(id);
-    delete state.settings.custom[id]; delete state.settings.off[id]; delete state.settings.names[id];
-    if (state.photos[id]) { delete state.photos[id]; savePhotoRemote(id, null); }
-    syncCustom(); saveSettings(); renderSettings(); toast(`${name} נמחק`);
-    return;
-  }
-  const tg = t.closest('[data-toggle]');
-  if (tg) {
-    const id = tg.dataset.toggle, off = !state.settings.off[id];
-    if (off) {
-      const day = EX[id].custom ? state.settings.custom[id].day : ['A', 'B'].find(d => PLAN[d].some(([, ids]) => ids.includes(id)));
-      if (plan(day).flatMap(([, ids]) => ids).length <= 1) { toast('צריך להשאיר לפחות תרגיל אחד באימון'); return; }
-      state.settings.off[id] = true;
-    } else delete state.settings.off[id];
-    saveSettings(); renderSettings();
-    toast(off ? `${exName(id)} כבוי` : `${exName(id)} חזר לאימון`);
-    return;
-  }
-  const pr = t.closest('[data-photoreset]');
-  if (pr) { const id = pr.dataset.photoreset; delete state.photos[id]; lsWrite(); savePhotoRemote(id, null); renderSettings(); toast('חזרה לתמונה המקורית'); return; }
-  const ph = t.closest('[data-photo]');
-  if (ph) { photoTarget = ph.dataset.photo; $('#photoInput').value = ''; $('#photoInput').click(); }
 });
-$('#settings').addEventListener('input', e => {
-  const id = e.target.dataset.name; if (!id) return;
-  const v = e.target.value.trim();
-  if (EX[id].custom) { state.settings.custom[id].he = v; syncCustom(); }
-  else if (v && v !== EX[id].he) state.settings.names[id] = e.target.value; else delete state.settings.names[id];
-  state.settings.updated = Date.now(); lsWrite();
-  clearTimeout(settingsTimer); settingsTimer = setTimeout(saveSettingsRemote, 600);
-});
-$('#settings').addEventListener('change', e => { if (e.target.dataset.name) { saveSettingsRemote(); renderSettings(); } });
-let settingsTimer = null;
 
 function renderHistory() {
   const list = sorted();
-  // A/B workouts since Sunday, plus days marked by hand as training days (cardio is not counted)
-  const thisWeek = list.filter(s => (s.day === 'A' || s.day === 'B' || s.day === 'M') && new Date(s.date) >= weekStart0()).length;
+  // Weight workouts since Sunday, plus days marked by hand as training days (cardio is not counted)
+  const thisWeek = list.filter(s => s.day !== 'C' && new Date(s.date) >= weekStart0()).length, goal = perWeek();
   let html = `<div class="card">
-      <div class="hist-row"><h3>השבוע <small class="note">(מיום ראשון)</small></h3><span class="num">${thisWeek}/4 אימונים</span></div>
-      <div class="bar"><i style="width:${Math.min(thisWeek / 4, 1) * 100}%"></i></div>
+      <div class="hist-row"><h3>השבוע <small class="note">(מיום ראשון)</small></h3><span class="num">${thisWeek}/${goal} אימונים</span></div>
+      <div class="bar"><i style="width:${Math.min(thisWeek / goal, 1) * 100}%"></i></div>
     </div>`;
   html += heatHTML(list);
 
   // Progress per exercise: top weight per session, oldest → newest
-  const rows = Object.keys(EX).map(id => {
+  const seen = [...new Set(list.flatMap(s => Object.keys(s.ex || {})))].filter(id => EX[id]);
+  const rows = seen.map(id => {
     const pts = list.slice().reverse()
       .map(s => s.ex && s.ex[id] ? { d: s.date, w: Math.max(...s.ex[id].map(x => +x.w || 0)) } : null)
       .filter(v => v && v.w > 0);
@@ -939,19 +1385,20 @@ function renderHistory() {
     return `<details class="hfold"><summary><span class="fname">${esc(g)}</span><span class="d">${rs.length} תרגילים</span></summary>${rs.map(progRow).join('')}</details>`;
   }).join('') : '<p class="empty">אחרי האימון הראשון יופיע כאן המשקל הגבוה בכל תרגיל, והגרף יתמלא מאימון לאימון.</p>'}</div>`;
 
+  const sumRow = (badge, s, right) => `<summary><span class="hist-row" style="display:inline-flex;width:calc(100% - 20px)"><span>${badge} ${fmtDate(s.date)}</span><span class="d num">${right}</span></span></summary>`;
   html += `<div class="card"><h3>אימונים שהושלמו</h3>${list.length ? list.map(s => {
-    if (s.day === 'C') return `<details><summary><span class="hist-row" style="display:inline-flex;width:calc(100% - 20px)"><span><span class="badge c">אירובי</span> ${fmtDate(s.date)}</span><span class="d num">${esc(s.type || '')} · ${s.min} דק׳${s.km ? ' · ' + esc(s.km) + ' ק״מ' : ''}${s.inc ? ' · שיפוע ' + esc(s.inc) + '%' : ''}</span></span></summary>
+    if (s.day === 'C') return `<details>${sumRow('<span class="badge c">אירובי</span>', s, `${esc(s.type || '')} · ${s.min} דק׳${s.km ? ' · ' + esc(s.km) + ' ק״מ' : ''}${s.inc ? ' · שיפוע ' + esc(s.inc) + '%' : ''}`)}
+      <div style="padding-top:8px"><button class="link danger" data-delsession="${s.id}">מחיקה</button></div></details>`;
+    if (s.day === 'M') return `<details>${sumRow('<span class="badge">✓</span>', s, 'יום אימון')}
       <div style="padding-top:8px"><button class="link danger" data-delsession="${s.id}">מחיקה</button></div></details>`;
     const n = Object.entries(s.ex || {}).reduce((a, [id, x]) => a + (EX[id] ? x.length : 0), 0);
-    if (s.day === 'M') return `<details><summary><span class="hist-row" style="display:inline-flex;width:calc(100% - 20px)"><span><span class="badge">✓</span> ${fmtDate(s.date)}</span><span class="d num">יום אימון</span></span></summary>
-      <div style="padding-top:8px"><button class="link danger" data-delsession="${s.id}">מחיקה</button></div></details>`;
-    return `<details><summary><span class="hist-row" style="display:inline-flex;width:calc(100% - 20px)"><span><span class="badge">${s.day}</span> ${fmtDate(s.date)}</span><span class="d num">${s.cleared ? 'משקלים אופסו' : n + ' סטים'}${s.min ? ' · ' + s.min + ' דק׳' : ''}</span></span></summary>
+    return `<details>${sumRow(`<span class="badge">${esc(sessionName(s))}</span>`, s, `${s.cleared ? 'משקלים אופסו' : n + ' סטים'}${s.min ? ' · ' + s.min + ' דק׳' : ''}`)}
       <div style="padding-top:8px;display:grid;gap:4px">${GROUP_ORDER().map(g => {
         const es = Object.entries(s.ex || {}).filter(([id]) => EX[id] && groupOf(id) === g); if (!es.length) return '';
-        return `<div class="hgroup">${esc(g)}</div>` + es.map(([id, sets]) => `<div class="hist-row"><span>${esc(exName(id))}</span><span class="num d">${sets.map(fmtSet).join(' · ')}</span></div>`).join('');
+        return `<div class="hgroup">${esc(g)}</div>` + es.map(([id, sets]) => `<div class="hist-row"><span>${esc(exName(id))}${s.alt && s.alt[id] ? ` <small class="note">(במקום ${esc(exName(s.alt[id]))})</small>` : ''}</span><span class="num d">${sets.map(fmtSet).join(' · ')}</span></div>`).join('');
       }).join('')}
       <button class="link danger" data-delsession="${s.id}">מחיקת האימון</button></div></details>`;
-  }).join('') : '<p class="empty">עוד לא נשמרו אימונים. סמן סטים באימון A או B ולחץ "סיום אימון".</p>'}</div>`;
+  }).join('') : '<p class="empty">עוד לא נשמרו אימונים. סמן סטים באימון ולחץ "סיום".</p>'}</div>`;
 
   html += `<div class="card"><details><summary>איפוס משקלים</summary>
       <div style="display:grid;gap:8px;padding-top:8px">
@@ -961,7 +1408,7 @@ function renderHistory() {
 
   html += `<div class="card"><details><summary>גיבוי ושחזור</summary>
       <div style="display:grid;gap:8px;padding-top:8px">
-        <p class="note">העתק את הגיבוי ושמור אותו בצד. כדי לשחזר, הדבק גיבוי בתיבה ולחץ "שחזור".</p>
+        <p class="note">הגיבוי כולל את כל האימונים ואת התוכנית. העתק אותו ושמור בצד, או הדבק אותו באתר במכשיר אחר. כדי לשחזר, הדבק גיבוי בתיבה ולחץ "שחזור".</p>
         <textarea id="backupTxt" spellcheck="false"></textarea>
         <div class="row"><button class="ghost" id="copyBackup">העתקת גיבוי</button><button class="ghost" id="restoreBackup">שחזור מהתיבה</button></div>
       </div></details></div>`;
@@ -1010,9 +1457,8 @@ function notify(title, body, tag) {
 // ---------- Unsaved workout reminder: 90 minutes after the first set, then every 30, up to 4 hours ----------
 const SAVE_FIRST = 90, SAVE_EVERY = 30, SAVE_STOP = 240;
 function openWorkout() {
-  // The A/B workout that is in progress: started, has a ticked set, not saved yet
-  return ['A', 'B'].map(day => [day, state.drafts[day]])
-    .filter(([, d]) => d && d.start && Object.values(d.ex || {}).some(x => x.some(y => y.done)))
+  // A workout that is in progress: started, has a ticked set, not saved yet
+  return Object.entries(state.drafts).filter(([day, d]) => dayOf(day) && d && d.start && Object.values(d.ex || {}).some(x => x.some(y => y.done)))
     .map(([day, d]) => [day, d, (Date.now() - new Date(d.start)) / 60000])
     .filter(([, , min]) => min >= SAVE_FIRST && min < SAVE_STOP)[0] || null;
 }
@@ -1023,11 +1469,11 @@ function checkUnsaved() {
   if ((d.reminded ?? -1) >= due) return;
   d.reminded = due; touch();
   beep();
-  notify('שכחת לשמור את האימון?', `אימון ${day} פתוח כבר ${Math.round(min)} דקות. היכנס ולחץ "סיום אימון".`, 'save');
-  toast(`אימון ${day} עוד לא נשמר. לחץ "סיום אימון" למטה`);
+  notify('שכחת לשמור את האימון?', `${dayName(day)} פתוח כבר ${Math.round(min)} דקות. היכנס ולחץ "סיום".`, 'save');
+  toast(`${dayName(day)} עוד לא נשמר. לחץ "סיום" למטה`);
 }
 setInterval(checkUnsaved, 30000);
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { checkUnsaved(); if (view === 'A' || view === 'B') render(); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { checkUnsaved(); if (view === 'W' && P()) render(); } });
 let restTimeout = null;
 function startRest(sec) {
   restEnd = Date.now() + sec * 1000;
@@ -1061,7 +1507,11 @@ $('#restAdd').onclick = () => {
 // ---------- Events ----------
 document.querySelector('.tabs').addEventListener('click', e => {
   const b = e.target.closest('[data-view]'); if (!b) return;
-  view = b.dataset.view; render(); window.scrollTo(0, 0);
+  view = b.dataset.view; openRow = null; render(); window.scrollTo(0, 0);
+});
+$('#dayBar').addEventListener('click', e => {
+  const b = e.target.closest('[data-day]'); if (!b) return;
+  curDay = b.dataset.day; render(); window.scrollTo(0, 0);
 });
 
 const W = $('#workout');
@@ -1069,40 +1519,41 @@ W.addEventListener('input', e => {
   const inp = e.target;
   if (inp.id === 'warmChk') return;
   const row = inp.closest('.set-row'); if (!row || !inp.dataset.k) return;
-  const d = draftFor(view);
+  const d = draftFor(curDay);
   d.ex[row.dataset.ex][+row.dataset.i][inp.dataset.k] = inp.value.replace(',', '.').trim();
   if (!d.start) d.start = new Date().toISOString();
   saveDrafts();
 });
 W.addEventListener('change', e => {
   if (e.target.id === 'wDate') {
-    const d = draftFor(view), v = e.target.value;
-    if (!v || v > isoDay(new Date())) { toast('אי אפשר לבחור תאריך עתידי'); renderWorkout(view); return; }
-    d.date = v === isoDay(new Date()) ? null : v; saveDrafts(); renderWorkout(view); return;
+    const d = draftFor(curDay), v = e.target.value;
+    if (!v || v > isoDay(new Date())) { toast('אי אפשר לבחור תאריך עתידי'); renderWorkout(curDay); return; }
+    d.date = v === isoDay(new Date()) ? null : v; saveDrafts(); renderWorkout(curDay); return;
   }
   if (e.target.id !== 'warmChk') return;
-  const d = draftFor(view); d.warm = e.target.checked; if (!d.start) d.start = new Date().toISOString(); saveDrafts();
+  const d = draftFor(curDay); d.warm = e.target.checked; if (!d.start) d.start = new Date().toISOString(); saveDrafts();
 });
 W.addEventListener('click', e => {
   const t = e.target;
-  const d = view === 'A' || view === 'B' ? draftFor(view) : null;
+  if (t.closest('[data-goprogram]')) { view = 'P'; pDay = curDay; render(); window.scrollTo(0, 0); return; }
+  if (!plan(curDay).length) return;
+  const day = curDay, d = draftFor(day);
   if (t.closest('[data-done]')) {
-    const row = t.closest('.set-row'), id = row.dataset.ex, i = +row.dataset.i, set = d.ex[id][i];
+    const row = t.closest('.set-row'), slot = row.dataset.ex, i = +row.dataset.i, set = d.ex[slot][i];
     set.done = !set.done;
-    if (set.done && !set.r) { const r = lastReps(lastFor(id), i); if (r) { set.r = r; row.querySelector('[data-k="r"]').value = r; } }
+    if (set.done && !set.r) { const r = lastReps(lastFor(eff(d, slot)), i); if (r) { set.r = r; row.querySelector('[data-k="r"]').value = r; } }
     if (!d.start) d.start = new Date().toISOString();
     row.classList.toggle('on', set.done);
-    const card = $('#ex-' + id);
-    card.classList.toggle('complete', d.ex[id].every(s => s.done));
-    updateProgress(view);
+    cardOf(slot).classList.toggle('complete', d.ex[slot].every(s => s.done));
+    updateProgress(day);
     saveDrafts();
-    if (set.done) startRest(REST_SEC);
-    const gi = plan(view).findIndex(([, ids]) => ids.includes(id));
-    if (set.done && groupDone(view, gi)) {
-      const next = plan(view).findIndex((_, k) => k > gi && !groupDone(view, k));
+    if (set.done) startRest(restSec());
+    const gi = plan(day).findIndex(([, ids]) => ids.includes(slot));
+    if (set.done && groupDone(day, gi)) {
+      const next = plan(day).findIndex((_, k) => k > gi && !groupDone(day, k));
       setTimeout(() => {
-        setFolder(view + gi, false);
-        if (next >= 0) { setFolder(view + next, true); document.querySelector(`[data-group="${next}"]`).scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        setFolder(day + '|' + gi, false);
+        if (next >= 0) { setFolder(day + '|' + next, true); document.querySelector(`#workout [data-group="${next}"]`).scrollIntoView({ behavior: 'smooth', block: 'start' }); }
         else $('#finishBtn').scrollIntoView({ behavior: 'smooth', block: 'center' });
       }, 600);
     }
@@ -1110,12 +1561,25 @@ W.addEventListener('click', e => {
   }
   const add = t.closest('[data-add]'), del = t.closest('[data-del]');
   if (add || del) {
-    const id = (add || del).dataset[add ? 'add' : 'del'], sets = d.ex[id];
+    const slot = (add || del).dataset[add ? 'add' : 'del'], sets = d.ex[slot];
     if (add && sets.length < SETS_MAX) { const p = sets[sets.length - 1]; sets.push({ w: p ? p.w : '', r: '', done: false }); }
     if (del && sets.length > 1) sets.pop();
     saveDrafts();
-    $('#ex-' + id).outerHTML = exHTML(view, id);
-    updateProgress(view);
+    cardOf(slot).outerHTML = exHTML(day, slot);
+    updateProgress(day);
+    return;
+  }
+  const sw = t.closest('[data-swap]');
+  if (sw) { const slot = sw.dataset.swap; openPicker({ mode: 'swap', day, slot, area: areaOfEx(slot) }); return; }
+  const us = t.closest('[data-unswap]');
+  if (us) { const slot = us.dataset.unswap; setAlt(day, slot, null); toast(`חזרה ל${exName(slot)}`); return; }
+  const ks = t.closest('[data-keepswap]');
+  if (ks) {
+    const slot = ks.dataset.keepswap, alt = eff(d, slot), cfg = slotCfg(day, slot);
+    if (plan(day).some(([, ids]) => ids.includes(alt))) { toast(`${exName(alt)} כבר באימון הזה`); return; }
+    cfg.id = alt; d.ex[alt] = d.ex[slot]; delete d.ex[slot]; delete d.alt[slot];
+    saveSettings(); saveDrafts(); renderWorkout(day);
+    toast(`${exName(alt)} נכנס לתוכנית במקום ${exName(slot)}`);
     return;
   }
   const fh = t.closest('[data-folder]');
@@ -1125,19 +1589,19 @@ W.addEventListener('click', e => {
   if (pr) { const id = pr.dataset.photoreset; delete state.photos[id]; lsWrite(); savePhotoRemote(id, null); render(); toast('חזרה לתמונה המקורית'); return; }
   if (ph) { photoTarget = ph.dataset.photo; $('#photoInput').value = ''; $('#photoInput').click(); return; }
   const wday = t.closest('[data-wday]');
-  if (wday) { d.date = wday.dataset.wday === isoDay(new Date()) ? null : wday.dataset.wday; saveDrafts(); renderWorkout(view); return; }
-  if (t.id === 'finishBtn' || t.closest('#nagSave')) return finish(view);
+  if (wday) { d.date = wday.dataset.wday === isoDay(new Date()) ? null : wday.dataset.wday; saveDrafts(); renderWorkout(day); return; }
+  if (t.id === 'finishBtn' || t.closest('#nagSave')) return finish(day);
   if (t.id === 'resetDay') {
-    if (t.dataset.armed) { delete state.drafts[view]; saveDrafts(); render(); toast('האימון אופס'); }
+    if (t.dataset.armed) { delete state.drafts[day]; saveDrafts(); render(); toast('האימון אופס'); }
     else { t.dataset.armed = '1'; t.textContent = 'לחץ שוב לאישור האיפוס'; setTimeout(() => { if (t.isConnected) { delete t.dataset.armed; t.textContent = 'איפוס האימון הנוכחי'; } }, 3000); }
   }
 });
 
 function finish(day) {
-  const d = draftFor(day), ex = {};
-  Object.entries(d.ex).forEach(([id, sets]) => {
-    const done = sets.filter(s => s.done).map(s => ({ w: s.w, r: s.r }));
-    if (done.length) ex[id] = done;
+  const d = draftFor(day), ex = {}, alt = {};
+  Object.entries(d.ex).forEach(([slot, sets]) => {
+    const id = eff(d, slot), done = sets.filter(s => s.done).map(s => ({ w: s.w, r: s.r }));
+    if (done.length) { ex[id] = done; if (id !== slot) alt[id] = slot; }
   });
   if (!Object.keys(ex).length) { toast('סמן לפחות סט אחד לפני סיום'); return; }
   const now = new Date();
@@ -1145,15 +1609,36 @@ function finish(day) {
   const past = d.date && d.date < isoDay(now);
   const when = past ? new Date(d.date + 'T12:00') : now;
   const min = !past && d.start ? Math.max(1, Math.round((now - new Date(d.start)) / 60000)) : null;
-  const s = { id: 's' + now.getTime(), day, date: when.toISOString(), min: min && min < 240 ? min : null, ex };
+  const s = { id: 's' + now.getTime(), day, dayName: dayName(day), date: when.toISOString(), min: min && min < 240 ? min : null, ex };
+  if (Object.keys(alt).length) s.alt = alt;
   state.sessions.push(s);
   delete state.drafts[day];
   touch(); saveSessionRemote(s); saveDraftsRemote();
   stopRest();
-  view = 'H'; render(); window.scrollTo(0, 0);
-  toast(`אימון ${day} נשמר. הבא בתור: ${day === 'A' ? 'B' : 'A'}`);
+  const nd = nextDay();
+  curDay = nd; view = 'H'; render(); window.scrollTo(0, 0);
+  toast(`${s.dayName} נשמר.${nd && nd !== day ? ' הבא בתור: ' + dayName(nd) : ''}`);
 }
 
+// Backup = every session plus the program, names and own exercises, so a new phone or a new address gets everything back
+function restoreBackup() {
+  try {
+    const data = JSON.parse($('#backupTxt').value);
+    if (!Array.isArray(data.sessions)) throw 0;
+    const have = new Set(state.sessions.map(s => s.id));
+    const add = data.sessions.filter(s => s && s.id && s.day && s.date && !have.has(s.id));
+    state.sessions.push(...add); lsWrite(); add.forEach(saveSessionRemote);
+    let msg = `שוחזרו ${add.length} אימונים`;
+    if (data.settings && typeof data.settings === 'object') {
+      const keep = state.settings.program && !data.settings.program ? { program: state.settings.program } : {};
+      state.settings = Object.assign(freshSettings(), data.settings, keep);
+      syncCustom(); applyTheme(); ensureProgram(); saveSettings();
+      if (data.settings.program) msg += ' והתוכנית';
+    } else if (ensureProgram()) msg += '. התוכנית A/B נבנתה מהם';
+    onboarding = false; Object.keys(HAY).forEach(k => delete HAY[k]);
+    render(); toast(msg);
+  } catch (err) { toast('הטקסט בתיבה אינו גיבוי תקין'); }
+}
 // History actions
 $('#history').addEventListener('click', async e => {
   const t = e.target;
@@ -1178,21 +1663,12 @@ $('#history').addEventListener('click', async e => {
     return;
   }
   if (t.id === 'copyBackup') {
-    const txt = JSON.stringify({ sessions: state.sessions });
+    const txt = JSON.stringify({ v: 2, sessions: state.sessions, settings: state.settings });
     const ta = $('#backupTxt'); ta.value = txt;
     try { await navigator.clipboard.writeText(txt); toast('הגיבוי הועתק'); }
     catch (err) { ta.select(); toast('הגיבוי בתיבה. סמן והעתק ידנית'); }
   }
-  if (t.id === 'restoreBackup') {
-    try {
-      const data = JSON.parse($('#backupTxt').value);
-      if (!Array.isArray(data.sessions)) throw 0;
-      const have = new Set(state.sessions.map(s => s.id));
-      const add = data.sessions.filter(s => s && s.id && s.day && s.date && !have.has(s.id));
-      state.sessions.push(...add); lsWrite(); add.forEach(saveSessionRemote);
-      render(); toast(`שוחזרו ${add.length} אימונים`);
-    } catch (err) { toast('הטקסט בתיבה אינו גיבוי תקין'); }
-  }
+  if (t.id === 'restoreBackup') restoreBackup();
 });
 
 // Own photo per exercise (resized so it stays small)
@@ -1222,25 +1698,28 @@ try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => {})
 // ---------- Boot ----------
 try { localStorage.setItem('gymAB.test', '1'); localStorage.removeItem('gymAB.test'); } catch (e) { storageOk = false; showSaveProblem(); }
 const saved = lsRead();
-if (saved) state = { sessions: saved.sessions, drafts: saved.drafts || {}, photos: saved.photos || {}, updated: saved.updated || 0, settings: Object.assign({ off: {}, names: {}, custom: {}, updated: 0 }, saved.settings) };
+if (saved) state = { sessions: saved.sessions, drafts: saved.drafts || {}, photos: saved.photos || {}, updated: saved.updated || 0, settings: Object.assign(freshSettings(), saved.settings) };
 syncCustom();
 applyTheme();
-// One-time cleanup (Nov 2026): keep the sets of the latest A and latest B only, older workouts keep their
-// date for the calendar and streak, and two missed days (Thu 5.11 and Sun 8.11.2026) are marked as training days.
+// One-time cleanup (Nov 2026) of the original A/B log: keep the sets of the latest A and latest B only, older workouts keep
+// their date for the calendar and streak, and two missed days (Thu 5.11 and Sun 8.11.2026) are marked as training days.
 if (!state.settings.migr1) {
-  const keep = new Set(['A', 'B'].map(d => (sorted().find(x => x.day === d) || {}).id));
-  state.sessions.forEach(x => {
-    if ((x.day === 'A' || x.day === 'B') && !keep.has(x.id) && Object.keys(x.ex || {}).length) { x.ex = {}; x.cleared = true; saveSessionRemote(x); }
-  });
-  [[2026, 10, 5], [2026, 10, 8]].forEach(([y, m, d]) => {
-    const k = y + '-' + (m + 1) + '-' + d;
-    if (state.sessions.some(x => { const t = new Date(x.date); return t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate() === k; })) return;
-    const x = { id: 'm' + y + (m + 1) + d, day: 'M', date: new Date(y, m, d, 12).toISOString(), ex: {} };
-    state.sessions.push(x); saveSessionRemote(x);
-  });
-  Object.keys(state.drafts).forEach(k => { const dr = state.drafts[k]; if (!dr || !Object.values(dr.ex || {}).some(a => a.some(z => z.done))) delete state.drafts[k]; });
+  if (state.sessions.some(x => x.day === 'A' || x.day === 'B')) {
+    const keep = new Set(['A', 'B'].map(d => (sorted().find(x => x.day === d) || {}).id));
+    state.sessions.forEach(x => {
+      if ((x.day === 'A' || x.day === 'B') && !keep.has(x.id) && Object.keys(x.ex || {}).length) { x.ex = {}; x.cleared = true; saveSessionRemote(x); }
+    });
+    [[2026, 10, 5], [2026, 10, 8]].forEach(([y, m, d]) => {
+      const k = y + '-' + (m + 1) + '-' + d;
+      if (state.sessions.some(x => { const t = new Date(x.date); return t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate() === k; })) return;
+      const x = { id: 'm' + y + (m + 1) + d, day: 'M', date: new Date(y, m, d, 12).toISOString(), ex: {} };
+      state.sessions.push(x); saveSessionRemote(x);
+    });
+    Object.keys(state.drafts).forEach(k => { const dr = state.drafts[k]; if (!dr || !Object.values(dr.ex || {}).some(a => a.some(z => z.done))) delete state.drafts[k]; });
+  }
   state.settings.migr1 = true; touch();
 }
+ensureProgram();
 // Drafts started under an older set count keep at most SETS_MAX sets
 Object.values(state.drafts).forEach(d => d && d.ex && Object.values(d.ex).forEach(sets => sets.splice(SETS_MAX)));
 render();
