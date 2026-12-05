@@ -836,7 +836,7 @@ function ensureProgram() {
 //   "s_<id>"   one finished session
 //   "p_<exId>" { src }               a custom exercise photo
 // On load the newer of local and cloud wins, and sessions/photos are merged, so a reload never drops data.
-const APP_VERSION = '5.12.2026-1';
+const APP_VERSION = '5.12.2026-2';
 const LS_KEY = 'gymAB.v1';
 const freshSettings = () => ({ names: {}, custom: {}, alts: {}, updated: 0 });
 let state = { sessions: [], drafts: {}, photos: {}, updated: 0, settings: freshSettings() };
@@ -984,10 +984,25 @@ function draftFor(day) {
   let d = state.drafts[day];
   if (!d) d = state.drafts[day] = { start: null, warm: false, ex: {} };
   d.alt = d.alt || {};
+  d.n = d.n || {};  // the program's set count each exercise was last fitted to
   const ids = plan(day).flatMap(([, x]) => x), inPlan = new Set(ids);
-  Object.keys(d.ex).forEach(id => { if (!inPlan.has(id)) { delete d.ex[id]; delete d.alt[id]; } });
-  // Exercises added to the plan after this draft was started
-  ids.forEach(id => { if (!d.ex[id]) d.ex[id] = makeSets(eff(d, id), Math.min(slotCfg(day, id).sets || 3, SETS_MAX)); });
+  Object.keys(d.ex).forEach(id => { if (!inPlan.has(id)) { delete d.ex[id]; delete d.alt[id]; delete d.n[id]; } });
+  ids.forEach(id => {
+    const want = Math.min(slotCfg(day, id).sets || 3, SETS_MAX);
+    // Exercises added to the plan after this draft was started
+    if (!d.ex[id]) { d.ex[id] = makeSets(eff(d, id), want); d.n[id] = want; return; }
+    // The program's set count changed (or the draft is from before counts were kept): fit the open workout to it.
+    // Sets already ticked are never removed; a set added or removed by hand in the workout stays, since d.n is unchanged.
+    if (d.n[id] === want) return;
+    const sets = d.ex[id];
+    while (sets.length > want) {
+      let i = sets.length - 1; while (i >= 0 && sets[i].done) i--;
+      if (i < 0) break;
+      sets.splice(i, 1);
+    }
+    if (sets.length < want) sets.push(...makeSets(eff(d, id), want).slice(sets.length));
+    d.n[id] = want;
+  });
   return d;
 }
 
@@ -2009,7 +2024,7 @@ W.addEventListener('click', e => {
   if (ks) {
     const slot = ks.dataset.keepswap, alt = eff(d, slot), cfg = slotCfg(day, slot);
     if (plan(day).some(([, ids]) => ids.includes(alt))) { toast(`${exName(alt)} כבר באימון הזה`); return; }
-    cfg.id = alt; d.ex[alt] = d.ex[slot]; delete d.ex[slot]; delete d.alt[slot];
+    cfg.id = alt; d.ex[alt] = d.ex[slot]; delete d.ex[slot]; delete d.alt[slot]; if (d.n) { d.n[alt] = d.n[slot]; delete d.n[slot]; }
     saveSettings(); saveDrafts(); renderWorkout(day);
     toast(`${exName(alt)} נכנס לתוכנית במקום ${exName(slot)}`);
     return;
