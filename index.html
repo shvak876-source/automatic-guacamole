@@ -428,6 +428,7 @@ body.lock { overflow: hidden; }
 .body.pick .mus:hover { fill: color-mix(in srgb, var(--accent) 30%, var(--mus)); }
 .heat-scale { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
 .heat-scale i { flex: 1; height: 8px; border-radius: 8px; background: linear-gradient(to left, var(--mus), color-mix(in srgb, var(--accent) 30%, var(--mus)), var(--accent)); }
+.ex-note { font-size: 12.5px; line-height: 1.45; color: var(--muted); }
 .ex-title { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: start; text-decoration: underline dotted color-mix(in srgb, var(--muted) 60%, transparent); text-underline-offset: 5px; }
 .pic[data-info] { cursor: pointer; }
 
@@ -741,7 +742,34 @@ function groupOf(id) {
 const GROUP_ORDER = () => [...new Set([...days().flatMap(d => d.groups.map(g => g.name)), ...AREAS, 'אחר'])];
 
 // Starting points for a new program; every detail can be changed afterwards
+// An exercise in a template: its id, or [id, sets, reps, note]. `names` are the names the template gives exercises.
 const TEMPLATES = [
+  { k: 'mine', name: 'התוכנית שלי', desc: 'A/B לסירוגין, 4 פעמים בשבוע, 60 שניות מנוחה', perWeek: 4, rest: 60, ids: ['A', 'B'],
+    names: {
+      Machine_Shoulder_Military_Press: 'לחיצת כתפיים במכונה (כתף קדמית)',
+      'Standing_Low-Pulley_Deltoid_Raise': 'הרחקת כתף בכבל (כתף אמצעית)',
+      Seated_Side_Lateral_Raise: 'הרחקת כתפיים בישיבה (כתף אמצעית)',
+      reardelt: 'פרפר הפוך במכונה (כתף אחורית)',
+      Cable_Rear_Delt_Fly: 'פרפר הפוך בכבל (כתף אחורית)',
+      Cable_Rope_Overhead_Triceps_Extension: 'פשיטת מרפקים מעל הראש בכבל עם חבל',
+      lowback: 'היפר־אקסטנשן בדגש ישבן ומיתר',
+      row: 'חתירה במכונה עם כרית חזה',
+      'Rope_Straight-Arm_Pulldown': 'פול אובר בכבל עם חבל, בהטיה קדימה',
+      Standing_Biceps_Cable_Curl: 'כפיפת מרפקים בכבל עם מוט EZ',
+    },
+    days: [
+      ['אימון A', [
+        ['חזה', [['Leverage_Chest_Press', 3], ['Leverage_Incline_Chest_Press', 2], ['pecfly', 2]]],
+        ['כתפיים', [['Machine_Shoulder_Military_Press', 3], ['Standing_Low-Pulley_Deltoid_Raise', 3], ['Seated_Side_Lateral_Raise', 2], ['reardelt', 3],
+          ['Cable_Rear_Delt_Fly', 2, '12-15', 'אוחזים את קצות הכבל בלי ידיות.']]],
+        ['יד אחורית', [['Cable_Rope_Overhead_Triceps_Extension', 3, '10-15', 'מתחילים במשקל קל, ואם זה מציק למרפק עושים ביד אחת.'],
+          ['Triceps_Pushdown_-_V-Bar_Attachment', 2]]]]],
+      ['אימון B', [
+        ['רגליים', [['Narrow_Stance_Leg_Press', 3], ['legext', 2], ['legcurl', 3],
+          ['lowback', 2, '8-12', 'הכרית מתחת לאגן, הגב העליון מעט מעוגל, ולמעלה עוצרים בקו ישר.']]],
+        ['גב (עם רצועות)', [['V-Bar_Pulldown', 3], ['row', 2], ['Rope_Straight-Arm_Pulldown', 2, '10-15', 'אם יש מכונת פול אובר, עדיף לעשות עליה.']]],
+        ['יד קדמית', [['Cable_Hammer_Curls_-_Rope_Attachment', 3], ['Standing_Biceps_Cable_Curl', 2, '8-12', 'אם המרפק כואב, מחליפים לעוד 2 סטים של פטישים.']]],
+        ['תאומים', [['Seated_Calf_Raise', 2]]]]]] },
   { k: 'ab', name: 'A/B', desc: 'שני אימונים מתחלפים, 3-4 פעמים בשבוע', perWeek: 4, ids: ['A', 'B'], days: [
     ['אימון A', [['רגליים', ['legpress', 'legext', 'legcurl', 'calves']], ['חזה', ['dbbench', 'incdb', 'pecfly']], ['יד אחורית', ['pushdown', 'ohext']]]],
     ['אימון B', [['גב', ['latpull', 'row', 'pullover', 'lowback']], ['כתפיים', ['shpress', 'lateral', 'reardelt']], ['יד קדמית', ['curl', 'hammer']]]]] },
@@ -757,11 +785,19 @@ const TEMPLATES = [
   { k: 'empty', name: 'דף ריק', desc: 'בונים הכול לבד, מהתרגיל הראשון', perWeek: 3, days: [['אימון 1', []]] },
 ];
 function fromTemplate(t) {
+  const slot = e => { const [id, sets = 3, reps = REPS_DEFAULT, note] = Array.isArray(e) ? e : [e]; return note ? { id, sets, reps, note } : { id, sets, reps }; };
   return {
     days: t.days.map(([name, gs], i) => ({ id: (t.ids && t.ids[i]) || newId('d'), name,
-      groups: gs.map(([g, ids]) => ({ name: g, ex: ids.filter(id => EX[id]).map(id => ({ id, sets: 3, reps: REPS_DEFAULT })) })) })),
-    rest: 90, perWeek: t.perWeek, sets: 3,
+      groups: gs.map(([g, list]) => ({ name: g, ex: list.map(slot).filter(x => EX[x.id]) })) })),
+    rest: t.rest || 90, perWeek: t.perWeek, sets: 3,
   };
+}
+// Make a template the program, with the names it gives its exercises
+function useTemplate(t) {
+  state.settings.program = fromTemplate(t);
+  if (t.names) Object.assign(state.settings.names, t.names);
+  state.settings.main1 = true;
+  Object.keys(HAY).forEach(k => delete HAY[k]);
 }
 
 // The fixed A/B card this log started with; turned into an editable program once (see migrateLegacy)
@@ -800,7 +836,7 @@ function ensureProgram() {
 //   "s_<id>"   one finished session
 //   "p_<exId>" { src }               a custom exercise photo
 // On load the newer of local and cloud wins, and sessions/photos are merged, so a reload never drops data.
-const APP_VERSION = '29.11.2026-8';
+const APP_VERSION = '5.12.2026-1';
 const LS_KEY = 'gymAB.v1';
 const freshSettings = () => ({ names: {}, custom: {}, alts: {}, updated: 0 });
 let state = { sessions: [], drafts: {}, photos: {}, updated: 0, settings: freshSettings() };
@@ -1133,7 +1169,7 @@ function exHTML(day, slot) {
       ${picHTML(id)}
       <div class="ex-info">
         <div class="ex-name"><button class="ex-title" data-info="${esc(id)}">${esc(exName(id))}</button><span class="chk" aria-hidden="true">${icon('check')}</span></div>
-        ${swapped}${lastTxt}${upTxt}
+        ${id === slot && cfg.note ? `<div class="ex-note">${esc(cfg.note)}</div>` : ''}${swapped}${lastTxt}${upTxt}
       </div>
     </div>
     <div class="ex-main${e && e.m >= 0 ? '' : ' no-body'}">
@@ -1362,7 +1398,7 @@ function renderWelcome() {
 $('#welcome').addEventListener('click', e => {
   const tp = e.target.closest('[data-tpl]');
   if (tp) {
-    state.settings.program = fromTemplate(TEMPLATES.find(t => t.k === tp.dataset.tpl));
+    useTemplate(TEMPLATES.find(t => t.k === tp.dataset.tpl));
     saveSettings();
     onboarding = true; view = 'P'; pDay = null; curDay = null;
     render(); window.scrollTo(0, 0);
@@ -1422,16 +1458,18 @@ function renderProgram() {
       </div></details></div>`;
   $('#program').innerHTML = html;
 }
+const rowSub = x => `${x.sets} סטים · ${x.reps || '—'} חזרות${x.note ? ' · ' + x.note : ''}`;
 function rowHTML(g, gi, x, xi) {
   const key = pDay + '|' + gi + '|' + x.id, open = openRow === key;
   return `<div class="prow${open ? ' open' : ''}" data-xi="${xi}">
     <button class="prow-main" data-openrow="${esc(key)}" aria-expanded="${open}">
-      ${thumbHTML(x.id)}<span class="pn"><b>${esc(exName(x.id))}</b><small>${x.sets} סטים · ${esc(x.reps || '—')} חזרות</small></span>
+      ${thumbHTML(x.id)}<span class="pn"><b>${esc(exName(x.id))}</b><small>${esc(rowSub(x))}</small></span>
       <span class="chev">${icon('down')}</span>
     </button>
     ${open ? `<div class="prow-edit">
       <div class="opt"><span>סטים</span><span class="stepper"><button class="ibtn" data-setsd="-1" aria-label="פחות סטים"${x.sets > 1 ? '' : ' disabled'}>−</button><b class="num">${x.sets}</b><button class="ibtn" data-setsd="1" aria-label="יותר סטים"${x.sets < SETS_MAX ? '' : ' disabled'}>+</button></span></div>
       <label class="opt"><span>חזרות</span><input class="tin" data-reps value="${esc(x.reps || '')}" placeholder="8-12" maxlength="12"></label>
+      <label class="opt"><span>הערה</span><input class="tin" data-note value="${esc(x.note || '')}" placeholder="למשל: אחיזה, טכניקה, מה עושים אם כואב" maxlength="160"></label>
       <label class="opt"><span>שם</span><input class="tin" data-rename="${esc(x.id)}" value="${esc(exName(x.id))}" placeholder="${esc(EX[x.id] ? EX[x.id].he || EX[x.id].en : '')}" maxlength="50"></label>
       <p class="note" style="margin:0">${esc(exSub(x.id))}</p>
       <div class="ptools">
@@ -1468,7 +1506,7 @@ $('#program').addEventListener('click', e => {
   const rt = t.closest('[data-retpl]');
   if (rt) {
     if (!armed(rt, 'לחץ שוב להחלפת התוכנית')) return;
-    state.settings.program = fromTemplate(TEMPLATES.find(x => x.k === rt.dataset.retpl));
+    useTemplate(TEMPLATES.find(x => x.k === rt.dataset.retpl));
     state.drafts = {}; touch(); saveDraftsRemote();
     pDay = null; openRow = null; programChanged(false); window.scrollTo(0, 0); toast('התוכנית הוחלפה');
     return;
@@ -1521,7 +1559,8 @@ $('#program').addEventListener('input', e => {
   if (t.dataset.gname !== undefined) { day.groups[+t.dataset.gname].name = t.value; saveSettingsSoon(); return; }
   const row = t.closest('.prow'), gc = t.closest('.pgroup'); if (!row || !gc) return;
   const x = day.groups[+gc.dataset.gi].ex[+row.dataset.xi];
-  if (t.dataset.reps !== undefined) { x.reps = t.value.trim(); saveSettingsSoon(); row.querySelector('.pn small').textContent = `${x.sets} סטים · ${x.reps || '—'} חזרות`; return; }
+  if (t.dataset.reps !== undefined) { x.reps = t.value.trim(); saveSettingsSoon(); row.querySelector('.pn small').textContent = rowSub(x); return; }
+  if (t.dataset.note !== undefined) { const v = t.value.trim(); if (v) x.note = v; else delete x.note; saveSettingsSoon(); row.querySelector('.pn small').textContent = rowSub(x); return; }
   if (t.dataset.rename !== undefined) {
     const id = t.dataset.rename, v = t.value.trim();
     if (EX[id] && EX[id].custom) { state.settings.custom[id].he = v; syncCustom(); }
@@ -2029,6 +2068,8 @@ function restoreBackup() {
       syncCustom(); applyTheme(); ensureProgram(); saveSettings();
       if (data.settings.program) msg += ' והתוכנית';
     } else if (ensureProgram()) msg += '. התוכנית A/B נבנתה מהם';
+    // A backup from before 5.12.2026 brings back the training days and names; the program of 5.12 stays the main one
+    if (P() && !state.settings.main1) { useTemplate(TEMPLATES[0]); saveSettings(); msg = msg.replace(' והתוכנית', ''); }
     onboarding = false; Object.keys(HAY).forEach(k => delete HAY[k]);
     render(); toast(msg);
   } catch (err) { toast('הטקסט בתיבה אינו גיבוי תקין'); }
@@ -2116,9 +2157,12 @@ if (!state.settings.migr1) {
   state.settings.migr1 = true; touch();
 }
 ensureProgram();
+let mainSet = false;
+if (P() && !state.settings.main1) { useTemplate(TEMPLATES[0]); saveSettings(); mainSet = true; }
 // Drafts started under an older set count keep at most SETS_MAX sets
 Object.values(state.drafts).forEach(d => d && d.ex && Object.values(d.ex).forEach(sets => sets.splice(SETS_MAX)));
 render();
+if (mainSet) toast('התוכנית שלך עודכנה לתוכנית הראשית');
 cloudInit();
 })();
 </script>
